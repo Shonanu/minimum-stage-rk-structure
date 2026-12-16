@@ -1,0 +1,18 @@
+'StatementCheck.thmA' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StatementCheck.stagesA' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StatementCheck.corA' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StatementCheck.thmB' depends on axioms: [propext, Classical.choice, Quot.sound]
+StatementCheck.thmB: 18311 constants reachable; watched names found: []
+StatementCheck.thmA: 18590 constants reachable; watched names found: [RK79.Order8.certS3,
+ RK79.Order8.certS2,
+ RK79.Order8.certS1,
+ RK79.Order8.certM1,
+ RK79.Order8.certM5,
+ RK79.Order8.certM4,
+ RK79.Order8.certM3,
+ RK79.Order8.certM2]
+StatementCheck.corA: 18858 constants reachable; watched names found: []
+
+real	0m5.341s
+user	0m4.315s
+sys	0m0.572s

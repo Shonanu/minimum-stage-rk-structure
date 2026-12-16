@@ -1,0 +1,14 @@
+{
+  "export_file_path": "rkrank_export.ndjson",
+  "use_stdin": false,
+  "num_threads": 2,
+  "stack_size_bytes": 268435456,
+  "permitted_axioms": ["propext", "Classical.choice", "Quot.sound"],
+  "unpermitted_axiom_hard_error": true,
+  "nat_extension": true,
+  "string_extension": true,
+  "pp_declars": ["RK79.rooted_rank8", "RK79.Tableau.eleven", "RK79.Direct.rooted_rank"],
+  "pp_to_stdout": true,
+  "pp_options": {"proofs": false, "indent": 2, "width": 110},
+  "print_success_message": true
+}

@@ -1,0 +1,17 @@
+$ python3 check_examples.py order7_b2_nonzero.json 7
+order7_b2_nonzero.json: 3 tableaux; 85 conditions with at most 7 vertices, 115 with 8 vertices
+  F4_example: 9 stages; failing conditions up to order 7: 0; failing at order 8: 115 of 115; b2 = -2368/132965; c9 = 1; D(1): True; distinct nodes: True; all weights nonzero: True; nodes match: True -> PASS
+  F5_example: 9 stages; failing conditions up to order 7: 0; failing at order 8: 115 of 115; b2 = -2974116605/105381998568; c9 = 1; D(1): True; distinct nodes: True; all weights nonzero: True; nodes match: True -> PASS
+  F6_example: 9 stages; failing conditions up to order 7: 0; failing at order 8: 115 of 115; b2 = 8991/45046; c9 = 1; D(1): True; distinct nodes: True; all weights nonzero: True; nodes match: True -> PASS
+ALL TABLEAUX PASS
+(exit 0)
+
+$ python3 check_examples.py order8_b2_nonzero.json 8
+order8_b2_nonzero.json: 5 tableaux; 200 conditions with at most 8 vertices, 286 with 9 vertices
+  Moderate: 11 stages; failing conditions up to order 8: 0; failing at order 9: 286 of 286; b2 = -8388608/54759159; c11 = 1; D(1): True; distinct nodes: True; all weights nonzero: True; nodes match: True -> PASS
+  Distinct: 11 stages; failing conditions up to order 8: 0; failing at order 9: 286 of 286; b2 = -420175/19844352; c11 = 1; D(1): True; distinct nodes: True; all weights nonzero: True; nodes match: True -> PASS
+  Increasing: 11 stages; failing conditions up to order 8: 0; failing at order 9: 286 of 286; b2 = -18644159145925/18633325153139892; c11 = 1; D(1): True; distinct nodes: True; all weights nonzero: True; nodes match: True -> PASS
+  Pair: 11 stages; failing conditions up to order 8: 0; failing at order 9: 286 of 286; b2 = -1/10; c11 = 1; D(1): True; distinct nodes: False; all weights nonzero: True; nodes match: True -> PASS
+  PairSmall: 11 stages; failing conditions up to order 8: 0; failing at order 9: 286 of 286; b2 = -1/10; c11 = 1; D(1): True; distinct nodes: False; all weights nonzero: True; nodes match: True -> PASS
+ALL TABLEAUX PASS
+(exit 0)

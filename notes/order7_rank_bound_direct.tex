@@ -1,0 +1,1277 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=21mm,right=21mm,top=16mm,bottom=21mm,footskip=11mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,booktabs,array,tabularx,xcolor,refcount}
+\definecolor{ink}{HTML}{182E43}
+\definecolor{quiet}{HTML}{374F5C}
+\definecolor{general}{HTML}{00645D}
+\definecolor{many}{HTML}{884409}
+\definecolor{single}{HTML}{574684}
+\definecolor{link}{HTML}{135783}
+\definecolor{mint}{HTML}{EDF5F3}
+\definecolor{cream}{HTML}{FAF2E6}
+\definecolor{lilac}{HTML}{F2F0F8}
+\definecolor{pale}{HTML}{F1F5F8}
+\definecolor{linegrey}{HTML}{ABBFC5}
+\usepackage[colorlinks=true,linkcolor=link,urlcolor=link,bookmarksopen=true]{hyperref}
+\hypersetup{pdftitle={A rank bound for explicit Runge--Kutta methods of order seven},
+  pdfauthor={},pdfsubject={A guide to the direct proof and the nine-stage corollary}}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\newcommand{\E}{\mathcal E}
+\newcommand{\W}{\mathcal W}
+\newcommand{\Rr}{\mathcal R}
+\newcommand{\Pc}{\mathcal P}
+\newcommand{\Lc}{\mathcal L}
+\newcommand{\KK}{\mathbb K}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\tr}{^{\mathsf T}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\id}[3]{\expandafter\def\csname code#1\endcsname{#2}%
+  \expandafter\def\csname name#1\endcsname{#3}}
+\id{map}{Guide}{The three counts}
+\id{index}{Index}{Which hypotheses are in force?}
+\id{g1}{G1}{Restricted column identities}
+\id{g2}{G2}{Four tests}
+\id{g3}{G3}{Strict growth}
+\id{g4}{G4}{Two quotient directions}
+\id{fork}{G5}{The dimension split}
+\id{m1}{M1}{Quadratic representation}
+\id{m2}{M2}{Four zero-defect classes}
+\id{m3}{M3}{Testing class constancy}
+\id{m4}{M4}{Three classes first}
+\id{m5}{M5}{Four classes first}
+\id{s1}{S1}{Cancelling the first defect}
+\id{s2}{S2}{Two nodes fix the coefficients}
+\id{s3}{S3}{Propagation of the deviation}
+\id{s4}{S4}{Two rows at one node}
+\id{s5}{S5}{Three more directions}
+\id{end}{T}{The nine-stage corollary}
+\id{a1}{A1}{Two nonvanishing tests}
+\id{a2}{A2}{Deviation identities}
+\id{a3}{A3}{The cubic and the moments}
+\id{a4}{A4}{Comparison with the sum proof}
+\newcommand{\jump}[2]{\hyperlink{page.\getpagerefnumber{sec:#1}}{#2}}
+\newcommand{\go}[1]{\jump{#1}{\textsf{\csname code#1\endcsname}~(\csname name#1\endcsname)}}
+\newcommand{\nav}{{\sffamily\bfseries\small
+  \jump{map}{Overview}\hfill\jump{index}{Hypotheses}\hfill\jump{g1}{General}%
+  \hfill\jump{fork}{Split}\hfill\jump{m1}{Several nodes}\hfill
+  \jump{s1}{One node}\hfill\jump{end}{Conclusion}\hfill\jump{a1}{Appendices}}\par
+  \vspace{1pt}{\color{linegrey}\hrule height .6pt}\par}
+\newcommand{\start}[3]{\clearpage\colorlet{accent}{#2}\colorlet{wash}{#3}%
+  \pdfbookmark[0]{\csname code#1\endcsname\space\csname name#1\endcsname}{bm#1}%
+  \label{sec:#1}\nav}
+\newcommand{\topic}[5]{\start{#1}{#2}{#3}\vspace{2pt}
+  {\small\sffamily\bfseries\color{accent}#4\hfill\color{quiet}#5}\par
+  {\LARGE\bfseries\color{ink}\csname code#1\endcsname\quad\csname name#1\endcsname}\par
+  \vspace{2pt}}
+\newcommand{\general}[2]{\topic{#1}{general}{mint}{General results\quad All stage counts}{#2}}
+\newcommand{\manynodes}[2]{\topic{#1}{many}{cream}{Several nodes\quad \(k=3,\ m\ge2\)}{#2}}
+\newcommand{\onenode}[2]{\topic{#1}{single}{lilac}{One node\quad \(k=3,\ m=1\)}{#2}}
+\newcommand{\app}[2]{\topic{#1}{ink}{pale}{Scalar calculations}{#2}}
+\newcommand{\hd}[1]{\par\vspace{3pt}{\large\bfseries\color{ink}#1}\par\nobreak}
+\newcommand{\lead}[1]{{\bfseries\color{accent}#1}\enspace}
+\newcommand{\panel}[2]{\par\smallskip\begingroup\setlength{\fboxsep}{8pt}%
+  \noindent\colorbox{#1}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#2}}\par
+  \endgroup\smallskip}
+\newcommand{\key}[2]{\panel{wash}{\lead{#1}#2}}
+\newcommand{\note}[2]{\par\smallskip{\small\color{quiet}\lead{#1}#2\par}}
+\newcommand{\carry}[1]{\par\smallskip{\color{linegrey}\hrule height .5pt}
+  \note{What we keep.}{#1}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6.0pt}
+\setlength{\emergencystretch}{2.5em}
+\linespread{1.11}
+\raggedbottom
+\begin{document}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\setlength{\jot}{3pt}
+\start{map}{general}{mint}
+\vspace{5pt}
+{\sffamily\bfseries\color{general}PROOF GUIDE\hfill EXPLICIT RUNGE--KUTTA METHODS}\par
+\vspace{4pt}
+{\huge\bfseries\color{ink}A rank bound at order seven}\par
+{\large\color{quiet}Why must every nine-stage explicit method of order at least seven satisfy \(D(1)\)?}\par
+\key{Theorem.}{Let \(A\) be strictly lower triangular and \(\one\) the column of ones.
+Put \(c=A\one\) and \(C=\diag(c)\).
+Form the \(s\times37\) matrix \(\Psi\) whose columns are the stage vectors of the 37 rooted trees
+of order at most six. If the tableau \((A,b)\) satisfies the rooted-tree order conditions
+through order seven, then, for any number \(s\) of stages,
+\[
+                       \dim\E_5=\rank\Psi\ge9 .
+\]
+Consequently \(s\ge9\). At \(s=9\) we have
+\(A\tr b=(I-C)b,\ b_9\ne0,\ c_9=1,\ c_2\ne0\).}
+\hd{Where can nine independent directions come from?}
+Start one order lower. Split the space \(\E_4\) generated by trees of order
+at most five into two parts. Four directions are evaluations of
+\(1,X,X^2,X^3\) at the nodes. The remaining space \(\W\) has dimension \(k\).
+The splitting is proved in \go{g2}. Passing to trees of order at most six
+adds at least one direction by \go{g3}. Thus
+\[
+ \dim\E_5\ \ge\
+ \underbrace{4}_{\text{polynomials}}+
+ \underbrace{k}_{\text{four tests vanish}}+
+ \underbrace{1}_{\text{growth}} .
+\]
+By \go{g4} and \go{fork}, \(k\ge3\). At \(k=3\) this estimate only reaches
+eight. To find the missing direction, count the distinct abscissae on the
+support of \(y=Ac-Cc/2\). Call this number \(m\).
+
+\panel{mint}{\textcolor{general}{\bfseries \(4+4+1\)\quad \(k\ge4\).}\enspace
+The estimate already gives nine. Proceed to \go{end}.}
+\panel{cream}{\textcolor{many}{\bfseries \(8+1\)\quad \(k=3,\ m\ge2\).}\enspace
+Group rows by the pair \((c_i,y_i)\). Eight independent vectors are constant
+within each class. One application of \(A\) to a suitable vector breaks
+this constancy. Start at \go{m1}.}
+\panel{lilac}{\textcolor{single}{\bfseries \(6+3\)\quad \(k=3,\ m=1\).}\enspace
+Find six columns with a triangular, nonsingular minor on six selected rows.
+Then exhibit three independent vectors that vanish on all six rows.
+Start at \go{s1}.}
+
+\note{Reading the guide.}{The blue names and the navigation bar are links.
+A first pass through \go{g1}, \go{g2}, \go{fork} and \go{end} gives the main
+argument. The two longer branches can be read separately. The
+\jump{index}{hypothesis index} records what is available in each branch.}
+\note{Logical scope.}{We never assume \(\dim\E_5\le8\) or \(D(1)\).
+The condition \(k=3\) specifies a case to be studied. Local contradictions
+end within their own arguments. See \go{a4} for the relation to the earlier
+proof written with sums.}
+
+\topic{index}{general}{mint}{Reference sheet}{Select a blue name to follow the proof}
+Put \(y=Ac-Cc/2\), \(m=\#\{c_i:y_i\ne0\}\), \(k=\dim\W\), and \(r=\dim\Rr\).
+Both branches use the general results below. Neither branch uses the
+conclusions of the other.
+\hd{Available for every explicit tableau of order at least seven}
+{\small\renewcommand{\arraystretch}{1.23}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{47mm}L@{}}
+\toprule
+\go{g1} & \(b\tr Av=b\tr(I-C)v\) on \(\E_5\). The second identity,
+\(b\tr CAv=b\tr(I-C^2)v/2\), holds on \(\E_4\).\\
+\go{g2} & \(\E_4=\Pc_3(c)\oplus\W\). On \(\E_4\), membership in \(\W\)
+means that the first coordinate and three weighted moments vanish.
+Also \(C\Rr,A\Rr\subseteq\W\).\\
+\go{g3} & \(\dim\E_5\ge\dim\E_4+1=5+k\). This suffices if \(k\ge4\).\\
+\go{g4} & For any subspace \(U\subseteq\W\) with \(CU\subseteq U\) and
+\(AU\subseteq\W\), \(k\ge\dim U+2\). Check these hypotheses on each use.\\
+\go{fork} & \(y\ne0,\ m\ge1,\ r\ge2,\ k\ge r+1\).
+If \(C\Rr\subseteq\Rr\), then \(k\ge r+2\).\\
+\bottomrule
+\end{tabularx}\par}
+\key{From here assume \(k=3\).}{Then \(r=2\), \(C\Rr\not\subseteq\Rr\),
+and \(\dim\E_4=7\). These restrictions and the general results above are
+the common inputs to both branches. No upper bound is imposed on
+\(\dim\E_5\).}
+
+\panel{cream}{\textcolor{many}{\bfseries Additional hypothesis \(m\ge2\).}\enspace
+\go{m1} gives \(y_i=K(c_i)\) wherever \(y_i\ne0\).
+\go{m2} gives \(3\le m\le4\) and four zero-defect classes.
+\go{m3} provides a common test for producing a new direction.\par\smallskip
+Let \(n\) count the defect classes seen before the first row with
+\(y_i=0,\ c_i\ne0\). We obtain \(3\le n\le4\).
+Use \go{m4} or \go{m5} as appropriate. In both cases \(m=4\) and the count
+is \(8+1\). The scalar tests are in \go{a1}.}
+
+\panel{lilac}{\textcolor{single}{\bfseries Additional hypothesis \(m=1\).}\enspace
+\go{s1} introduces \(g,\eps\) and five relations.
+\go{s2} determines the error coefficients.
+\go{s3} identifies the repeated node \(t=2x\).
+\go{s4} gives \(P(t)=0\) and six pivots.
+\go{s5} completes the count \(6+3\). For the calculations see
+\go{a2} and \go{a3}.}
+
+\hd{After the cases have been combined}
+\go{end} first establishes \(\rank\Psi\ge9\) for arbitrary \(s\).
+Only then is \(s=9\) used to obtain \(D(1)\) and the three further
+restrictions. The symbols \(x,t,w\) of the one-node branch have no
+prescribed relation to \(d,e,f\) in the other branch.
+\note{For readers of the earlier proof.}{See \go{a4} for the role of the
+former low-rank assumption and for the equivalence between the four
+tests and the original list of generators.}
+
+\general{g1}{What the order conditions give}
+Take \(A\in\KK^{s\times s}\) strictly lower triangular, \(b\in\KK^s\),
+\(c=A\one\), \(C=\diag(c)\) and \(I\) the identity. We allow \(\KK=\mathbb R\)
+or \(\mathbb C\). Transposes are ordinary transposes without conjugation.
+Repeated nodes, zero weights and arbitrary \(b_2\) are allowed. Order at least
+seven means that all 85 rooted-tree conditions through order seven hold.
+\key{Products.}{Juxtaposition denotes ordinary matrix products or scalar
+multiplication. We use \(\odot\) for componentwise multiplication. Thus
+\[
+ Cv=c\odot v,\qquad C^2v=c\odot c\odot v,\qquad p(c)=p(C)\one .
+\]
+For example, \(ACv=A(c\odot v)\), whereas \(CAv=c\odot(Av)\).
+The square \(A^2\) is a matrix square.}
+\hd{The index counts edges}
+Set \(\psi(\bullet)=\one\), \(\gamma(\bullet)=1\). For the tree
+\(T=[T_1,\ldots,T_l]\) with the indicated children at its root, put
+\[
+ \psi(T)=(A\psi(T_1))\odot\cdots\odot(A\psi(T_l)),\qquad
+ \gamma(T)=|T|\prod_a\gamma(T_a),
+\]
+where \(|T|\) counts vertices. The spaces and order conditions are
+\[
+ \E_j=\spn\{\psi(T): |T|\le j+1\},\qquad
+ b\tr\psi(T)=1/\gamma(T)\quad(|T|\le7).
+\]
+Applying \(A\) adds a new root and one edge. Componentwise multiplication
+identifies roots and adds edge counts. Hence \(A\E_j,C\E_j\subseteq\E_{j+1}\).
+There are 17 generating columns for \(\E_4\) and 37 for \(\E_5\).
+
+\hd{An integration rule}
+In an expression for \(v\) with at most six edges per term, replace
+\(\one,c,\odot,A\) by \(1,X\), ordinary multiplication and integration from
+\(0\) to \(X\), respectively. Write \(\widehat v\) for the resulting polynomial.
+The tree recursion gives \(\widehat{\psi(T)}=|T|X^{|T|-1}/\gamma(T)\).
+By linearity the order conditions give
+\[
+ b\tr v=\int_0^1\widehat v(X)\dd X,\qquad
+ b\tr p(c)=\int_0^1p(X)\dd X\quad(\deg p\le6).
+\]
+We apply the rule to an expression. Two expressions for the same vector
+need not be assigned the same polynomial.
+
+\hd{Two identities used throughout}
+Apply the rule to \(Av\) and \(CAv\). Integrating by parts gives
+\[
+ \boxed{\begin{aligned}
+ b\tr Av&=b\tr(I-C)v &&(v\in\E_5),\\
+ b\tr CAv&=\tfrac12 b\tr(I-C^2)v &&(v\in\E_4).
+ \end{aligned}}
+\]
+For example, the second identity uses
+\(\int_0^1 X\int_0^X\widehat v(t)\dd t\dd X
+=\tfrac12\int_0^1(1-t^2)\widehat v(t)\dd t\).
+\carry{The first identity is valid on \(\E_5\). The column defect
+\(A\tr b-(I-C)b\) annihilates that space under the transpose pairing.
+At nine stages, the justification for testing every coordinate vector
+will come in \go{end}.}
+
+\general{g2}{Separating four polynomial directions}
+\lead{Purpose.} Separate four easily counted polynomial directions.
+The remaining dimension can then be estimated by comparing several
+defects in a single space. Define
+\[
+ \Pc_3(c)=\{p(c):\deg p\le3\},\quad
+ J=\begin{pmatrix}e_1\tr\\ b\tr\\ b\tr C\\ b\tr C^2\end{pmatrix},\quad
+ \W=\E_4\cap\ker J,\quad k=\dim\W .
+\]
+Here \(e_1\) is the first coordinate vector. The four tests record the
+first entry and three weighted moments.
+\key{Direct sum.}{\(\displaystyle \E_4=\Pc_3(c)\oplus\W,\qquad \dim\E_4=4+k.\)}
+\lead{Proof.} Suppose \(\deg p\le3\) and \(Jp(c)=0\).
+Since \(c_1=0\), write \(p=Xg\) with \(\deg g\le2\). By \go{g1},
+\[
+ 0=b\tr C^j p(c)=\int_0^1 X^{j+1}g(X)\dd X\qquad(j=0,1,2).
+\]
+The coefficient matrix is the Gram matrix of the monomials \(1,X,X^2\)
+for the weight \(X\). Its determinant is \(1/43200\ne0\), so \(g=0\).
+Thus the map from polynomials of degree at most three to the four test
+values is an isomorphism. From any \(v\in\E_4\), subtract the unique
+\(p(c)\) matching the tests. The remainder lies in \(\W\).
+
+\hd{Vectors that pass all four tests with value zero}
+Introduce three integration defects and a space of defects of low edge count.
+\[
+ y=Ac-\tfrac12 Cc,\qquad z=ACc-\tfrac13 C^2c,\qquad
+ q=AC^2c-\tfrac14 C^3c,\qquad \Rr=\spn\{y,Cy,z,Ay\}.
+\]
+All three expressions have zero polynomial under the integration rule,
+and their first entries vanish. We also use
+\[
+ P(X)=4-30X+60X^2-35X^3,\qquad
+ \int_0^1X^{j+1}P(X)\dd X=0\quad(j=0,1,2).
+\]
+This is a normalization of the cubic orthogonal polynomial for weight \(X\)
+on \([0,1]\). The factor \(C\) in \(CP(c)\) gives a zero first entry and
+brings this weight into each moment. We obtain
+\[
+ \boxed{\ \Rr+C\Rr+A\Rr+\spn\{q,\ y\odot y,\ CP(c)\}\ \subseteq\ \W .\ }
+\]
+Except for \(CP(c)\), each displayed generator involves a defect and
+has at most four edges. Multiplication by \(C^j\), \(0\le j\le2\), still
+allows the integration rule. For \(CP(c)\) use the three orthogonality
+relations directly.
+\note{Two standard facts.}{The zero theorem for orthogonal polynomials with
+positive weight gives three simple roots of \(P\) in \((0,1)\).
+The reciprocal \(X^3P(1/X)=4X^3-30X^2+60X-35\) is Eisenstein at \(5\),
+so \(P\) is irreducible over \(\mathbb Q\). No nonzero rational polynomial
+of degree at most two vanishes at a root of \(P\).}
+\carry{We have \(\Pc_3(c)\cap\W=\{0\}\) and \(\Rr,C\Rr,A\Rr\subseteq\W\).
+No upper bound on a dimension has been used.}
+
+\general{g3}{From trees of order five to trees of order six}
+\key{Strict growth.}{We have \(\E_4\subsetneq\E_5\).
+More precisely, some \(v\in\E_4\) has \(Cv\) or \(Av\) outside \(\E_4\).
+In particular, \(\dim\E_5\ge5+k\).}
+
+\hd{Case 1.\quad \(C\E_4\not\subseteq\E_4\)}
+Take \(v\in\E_4\) with \(Cv\notin\E_4\). The edge count places \(Cv\) in
+\(\E_5\). This settles the case.
+
+\hd{Case 2.\quad Assume \(C\E_4\subseteq\E_4\) in this argument}
+We can now split a vector into parts supported at individual nodes.
+For each distinct abscissa \(a\), choose an interpolation polynomial \(p_a\)
+which is one at \(a\) and zero at every other abscissa. Then \(p_a(C)v\)
+retains precisely the entries of \(v\) at rows with \(c_i=a\), setting the
+others to zero. By invariance, each part of \(v\in\E_4\) still lies in \(\E_4\).
+
+\lead{Make the first nonzero row as late as possible.}
+Put \(\ell(v)=b\tr(I-C)v\). Since \(\ell(\one)=1/2\), at least one part
+of \(\one\) has nonzero value under \(\ell\). Among all vectors with
+\[
+ v\in\E_4,\qquad Cv=av\ \text{for some node }a,\qquad \ell(v)\ne0,
+\]
+choose one for which the index \(i\) of its first nonzero row is largest.
+In particular \(a\ne1\).
+
+\lead{Why this choice helps.}
+Every \(u\in\E_4\) whose first \(i\) entries vanish satisfies \(\ell(u)=0\).
+Indeed, if \(\ell(u)\ne0\), splitting \(u\) by nodes gives a part with
+nonzero value under \(\ell\) and first nonzero entry strictly after \(i\).
+This would violate the choice of \(v\).
+
+\lead{Try \(Av\).}
+Strict lower triangularity makes the first \(i\) entries of \(Av\) zero.
+On the other hand, subtracting the identities in \go{g1} gives
+\[
+ \ell(Av)=b\tr Av-b\tr CAv
+ =\tfrac12 b\tr(I-C)^2v
+ =\tfrac{1-a}{2}\ell(v)\ne0 .
+\]
+Thus \(Av\notin\E_4\), while \(Av\in\E_5\). This proves strict growth.
+The invariance assumption ends here.
+
+\key{First nonzero row rule.}{Whenever \(u\) vanishes before row \(i\),
+\(Au\) vanishes through row \(i\). This consequence of explicitness
+will be used repeatedly, always in the original order of the stages.}
+\note{Interpolation and degree.}{Splitting by nodes is the spectral
+decomposition for a diagonal matrix, or simply Lagrange interpolation.
+A high-degree interpolating polynomial is used only to preserve
+an invariant space. We never apply the degree-six quadrature rule to it.}
+\carry{Together with \go{g2}, this gives the count \(4+4+1\ge9\)
+when \(k\ge4\). To see what cases remain, continue to \go{g4}.}
+
+\general{g4}{A conditional lemma about a subspace}
+\key{Two new directions.}{If \(U\subseteq\W\), \(CU\subseteq U\) and
+\(AU\subseteq\W\), then
+\[
+ \dim(\W/U)\ge2,\qquad\text{equivalently}\quad k\ge\dim U+2 .
+\]
+These conditions apply to the chosen \(U\). The proof also supplies
+representatives of two independent cosets.}
+
+\hd{Choose a convenient representative}
+In a matrix whose columns form a basis of \(U\), scan the rows in stage
+order, selecting a row whenever the row rank increases. Call the selected
+rows pivots. By Gaussian elimination, each coset \(v+U\) has a unique
+representative vanishing on the pivots. Take \(h\) to be this representative
+of \(\one+U\).
+
+The first nonzero row of every nonzero vector in \(U\) is a pivot, since
+a nonpivot row on \(U\) is a linear combination of earlier pivot rows.
+To prove independence modulo \(U\), it therefore suffices to find two
+vectors in \(\W\) whose first nonzero rows are distinct nonpivots.
+
+\hd{Make integration errors appear at prescribed rows}
+For \(\deg p\le3\), \(p(0)=0\), set \(F(X)=\int_0^X p(\xi)\dd\xi\) and
+\[
+ D_p=F(C)h-Ap(C)h .
+\]
+Replacing \(h\) by \(\one\) gives a linear combination of \(-y,-z,-q\).
+The change lies in \(U+AU\), since \(h-\one\in U\) and \(U\) is
+\(C\)-invariant. Thus \(D_p\in\W\). This construction does not require
+\(A\) to act on the quotient.
+
+Since \(C^j(h-\one)\in U\), we have \(b\tr C^jh=1/(j+1)\) for \(0\le j\le6\).
+At least four distinct nodes occur where \(h_i\ne0\). Indeed,
+\[
+ \bigl(b\tr C^{r+s}h\bigr)_{r,s=0}^3
+ =\bigl(1/(r+s+1)\bigr)_{r,s=0}^3
+\]
+is an invertible Hilbert matrix, and grouping by nodes gives at most
+rank one per node. Among rows with \(h_i\ne0\), let \(x,t\) be the first
+two distinct nonzero abscissae in order of appearance.
+
+\lead{First direction.}
+Take \(p=X\). By the \jump{g3}{first nonzero row rule}, \(D_X\) first
+becomes nonzero at the first such \(x\)-row, with value \(x^2h_i/2\).
+
+\lead{Second direction.}
+Take \(p_x=X(X-x)(X-x/2)\), with primitive
+\(\Phi_x=X^2(X-x)^2/4\). Both vanish at \(0,x\). The same rule shows that
+\(D_{p_x}\) first becomes nonzero at the first such \(t\)-row, with value
+\(\Phi_x(t)h_i\).
+
+\carry{Both rows have \(h_i\ne0\), so neither is a pivot.
+The two cosets are independent. We will use the inequality and the
+construction without repeating the elimination.}
+
+\general{fork}{General estimates and the start of the cases}
+Write \(r=\dim\Rr\), \(k=\dim\W\), where
+\[
+ \Rr=\spn\{y,Cy,z,Ay\},\qquad
+ \W=\{v\in\E_4:v_1=b\tr v=b\tr Cv=b\tr C^2v=0\}.
+\]
+\key{General bounds.}{\(\displaystyle r\ge2,\qquad k\ge r+1\ge3,\qquad
+ C\Rr\subseteq\Rr\ \Longrightarrow\ k\ge r+2.\)}
+
+\lead{Why \(r\ge2\).}
+Let \(o\) be the first row with \(c_o\ne0\). It exists since
+\(b\tr c=1/2\), and \(y_o=-c_o^2/2\ne0\).
+If \(r=1\), then \(\Rr=\spn\{y\}\). As \(Cy,Ay\in\Rr\), the space
+\(\Rr\) is invariant under both \(C\) and \(A\).
+Apply the construction of \go{g4} with \(U=\Rr\). It gives \(D_X\notin U\),
+whereas invariance gives
+\[
+ D_X=-y+(\tfrac12 C^2-AC)(h-\one)\in U .
+\]
+This excludes \(r=1\) and ends the local contradiction.
+
+\lead{Why we can add directions.}
+By \go{g2}, \(C\Rr,A\Rr\subseteq\W\). If \(C\Rr\subseteq\Rr\),
+use \go{g4} with \(U=\Rr\) to gain two directions. Otherwise \(C\Rr\)
+itself supplies at least one direction outside \(\Rr\).
+This proves all the general bounds.
+
+\hd{The cases}
+\panel{mint}{\textcolor{general}{\bfseries Case 1.\quad \(k\ge4\).}\enspace
+By \go{g3} we already have \(\dim\E_5\ge5+k\ge9\).
+This case is complete. Go to \go{end}.}
+
+\lead{Case 2.\quad Assume \(k=3\) from here through the two branches.}
+The general bounds force
+\[
+ r=2,\qquad C\Rr\not\subseteq\Rr,\qquad \dim\E_4=7 .
+\]
+Adding any direction in \(C\Rr\) outside \(\Rr\) therefore completes
+\(\Rr\) to \(\W\). To decide whether \(y,Cy\) already form a basis
+of \(\Rr\), put
+\[
+ m=\#\{c_i:y_i\ne0\}.
+\]
+Each distinct abscissa counts only once. Since \(y_o\ne0\), we have \(m\ge1\).
+\panel{cream}{\textcolor{many}{\bfseries \(m\ge2\).}\enspace
+The vectors \(y,Cy\) are independent. Proceed to \go{m1}.}
+\panel{lilac}{\textcolor{single}{\bfseries \(m=1\).}\enspace
+We have \(Cy=c_o y\). Proceed to \go{s1}.}
+\note{Scope.}{The earlier proof used a low-rank hypothesis
+\(\dim\E_5\le8\) to force \(k=3\). Here we split according to the actual
+value of \(k\). Each branch only needs to return \(\dim\E_5\ge9\).
+No local conclusion from either branch is used in the other.}
+
+\manynodes{m1}{Why group rows by the pair of values?}
+\key{Goal of this branch.}{Use the three directions in \(\W\) to identify
+eight classes of rows. Show that \(\E_5\) contains every vector constant
+within each class, and find a further vector that varies within a class.}
+\hd{Inputs from the general results}
+By \go{fork}, \(\dim\Rr=2\), \(C\Rr\not\subseteq\Rr\) and \(\dim\W=3\).
+By \go{g2}, \(C\Rr,A\Rr\subseteq\W\).
+Here \(m\ge2\), so \(y_i\) is nonzero at two or more distinct abscissae.
+Thus \(y,Cy\) are independent, and
+\[
+ \Rr=\spn\{y,Cy\},\qquad \W=\spn\{y,Cy,C^2y\}.
+\]
+Indeed, \(Cy\) already belongs to \(\Rr\), leaving only \(C^2y\) to supply
+the new direction. Independence of these three vectors implies \(m\ge3\).
+For just two nodes the quadratic \(p\) with those roots would satisfy
+\(p(C)y=0\).
+
+\hd{Two polynomials of degree at most two}
+Every vector in \(\W\) now has the form \(p(C)y\) with \(\deg p\le2\).
+Applying this representation to \(y\odot y\) and \(CP(c)\) from \go{g2}
+gives polynomials \(K,M\) of degree at most two with
+\[
+ y\odot y=K(C)y,\qquad CP(c)=M(C)y .
+\]
+These equations impose complementary restrictions on two kinds of rows.
+
+\panel{cream}{\textcolor{many}{\bfseries Defect rows.\quad \(y_i\ne0\).}\enspace
+Write \(u=c_i\). Divide the first identity by \(y_i\) and use the second to get
+\[
+ y_i=K(u)\ne0,\qquad uP(u)=M(u)K(u).
+\]
+All defect rows at a given node have the same defect. At this stage the
+second equality is known only at the \(m\) defect nodes.}
+\panel{pale}{\textcolor{ink}{\bfseries Zero-defect rows.\quad \(y_i=0\).}\enspace
+With \(u=c_i\), we have \(uP(u)=0\), and every vector in \(\W\) vanishes in this row.
+In particular \(y,z,q,Ay,A(Cy)\) vanish there, so
+\[
+ (A p(c))_i=\int_0^u p(X)\dd X\quad(\deg p\le3),\qquad
+ (Ay)_i=(ACy)_i=0 .
+\]
+Use \(A\one=c\) for the constant term and \(y_i=z_i=q_i=0\) for the
+three other monomials.}
+\hd{The classes in this branch}
+Declare \(i\sim j\) precisely when \((c_i,y_i)=(c_j,y_j)\).
+There are \(m\) defect classes and at most four zero-defect classes.
+Two classes may share an abscissa if their defects differ.
+\carry{Every vector in \(\W\) is constant within each class. The decomposition
+\(\E_4=\Pc_3(c)\oplus\W\) gives the same property for all of \(\E_4\).
+We next count the classes.}
+
+\manynodes{m2}{The range narrows to \(3\le m\le4\)}
+\hd{There are at most four defect classes}
+Recall \(P(X)=4-30X+60X^2-35X^3\) from \go{g2}.
+By \go{m1} every defect node is a root of \(H(X)=XP(X)-M(X)K(X)\).
+Since \(\deg H\le4\), we need only show that \(H\) is not identically zero.
+
+\lead{An extra condition.}
+Set \(F_0=CK(c)-Cy\). It vanishes on every defect row, but
+\(F_0\ne0\). Otherwise \(CK(c)=Cy\in\W\), and \go{g2} forces
+the polynomial \(XK(X)\) of degree at most three to vanish identically.
+Yet \(K(c_o)=y_o\ne0\) at the first nonzero abscissa.
+
+Let \(i\) be the first nonzero row of \(F_0\) and set \(a=c_i\).
+This is a zero-defect row with \(aK(a)\ne0\).
+By \go{m1} and the \jump{g3}{first nonzero row rule},
+\[
+ P(a)=0,\quad K(a)\ne0,\qquad
+ 0=(AF_0)_i=\int_0^a XK(X)\dd X .
+\]
+
+\lead{Assume \(H=0\) just for the next two alternatives.}
+Then \(MK=XP\), and both factors are quadratic.
+The four roots of \(XP\) are simple, and \(a\) is not a root of \(K\).
+
+If \(K(0)\ne0\), then \(K\) is proportional to \(Q_a(X)=P(X)/(X-a)\).
+Direct integration gives
+\[
+ \int_0^a XQ_a(X)\dd X=-5a^2(7a-6)(13a-6)/12\ne0.
+\]
+If \(K(0)=0\), then \(K\) is proportional to \(X(X-r)\) with \(P(r)=0\).
+The vanishing integral requires \(a^3(3a-4r)/12=0\), hence \(r=3a/4\).
+But reducing with \(P(a)=0\) gives
+\(P(3a/4)=(270a^2-315a+74)/32\ne0\).
+
+Both nonvanishing statements use irreducibility from \go{g2}.
+This rules out \(H=0\) and proves \(m\le4\).
+
+\hd{There are exactly four zero-defect classes}
+Let \(\beta_\nu\) sum the weights of the defect rows at node \(\nu\).
+By \go{g1}, \(b\tr C^j y=0\) for \(0\le j\le4\).
+Group the first \(m\) of these identities by class to get
+\[
+ \sum_{\nu}\nu^j K(\nu)\beta_\nu=0\qquad(0\le j<m).
+\]
+The Vandermonde matrix is invertible and \(K(\nu)\ne0\).
+Thus each \(\beta_\nu=0\). The zero-defect rows alone still integrate
+polynomials of degree at most six exactly. The Hilbert matrix argument
+of \go{g4} requires four distinct nodes. They must be the four roots of \(XP\).
+\carry{Each defect class has total weight zero. Denote the zero-defect
+classes by \(0,d,e,f\) in order of first appearance. The nodes \(d,e,f\)
+are the three roots of \(P\). The temporary node \(a\) need not be \(d\).}
+
+\manynodes{m3}{Common test for \(3\le m\le4\)}
+\hd{One independent direction for each class}
+Let \(\Lc\) be the space of vectors constant within each class. By \go{m1},
+\(\E_4\subseteq\Lc\). By \go{m2}, the four zero-defect classes \(0,d,e,f\)
+and the \(m\) defect classes give \(\dim\Lc=4+m\).
+
+In fact \(\Lc\subseteq\E_5\). Consider the \(4+m\) vectors
+\[
+ \one,\ c,\ Cc,\ C^2c,\qquad y,\ Cy,\ \ldots,\ C^{m-1}y .
+\]
+They lie in \(\E_5\) since \(m\le4\), and each is constant within classes.
+If \(p(c)+q_0(C)y=0\) with \(\deg p\le3\), \(\deg q_0<m\), the four
+zero-defect classes first give \(p=0\), then the \(m\) defect classes
+give \(q_0=0\). This proves independence.
+
+\hd{A way to find a vector outside \(\Lc\)}
+Write \(i_a\) for the first row of zero-defect class \(a\) and \(\omega_a\)
+for its total weight. Define
+\[
+ \Lambda(v)= b\tr(C-fI)v-\sum_{a\in\{0,d,e\}}\omega_a(a-f)v_{i_a}.
+\]
+For \(v\in\Lc\), each defect class has total weight zero. The factor \(C-fI\)
+kills the contribution of class \(f\), and the sum subtracts the contributions
+of the other three zero-defect classes. Thus \(\Lambda(\Lc)=0\).
+
+\key{Test for class constancy.}{Take \(G\in\E_4\) supported on the
+zero-defect classes \(e,f\). Suppose \(G_i=g(c_i)\) on all zero-defect rows,
+where \(\deg g\le4\). If
+\[
+ L_f(g):=\int_0^1(1-X)(1+X-2f)g(X)\dd X\ne0,
+\]
+then \(AG\in\E_5\setminus\Lc\), giving at least \(4+m+1\) directions.}
+\lead{Proof.} Since \(G\) vanishes before \(i_e\), the
+\jump{g3}{first nonzero row rule} gives
+\((AG)_{i_0}=(AG)_{i_d}=(AG)_{i_e}=0\).
+By \go{g1} and quadrature on the zero-defect rows,
+\[
+ \Lambda(AG)=b\tr(C-fI)AG
+ =\tfrac12 b\tr(I-C)\bigl((1-2f)I+C\bigr)G
+ =\tfrac12 L_f(g).
+\]
+The last integrand has degree at most six. It remains to show \(m=4\)
+and choose a suitable \(G\).
+
+\hd{Where the two cases separate}
+Let \(n\) count the defect classes seen before \(i_d\). For each such class
+\(j\), let \(\alpha_j\) sum the entries of row \(i_d\) of \(A\) in the earlier
+columns of that class. Write \(\nu_j,Y_j\) for its node and defect.
+Earlier zero-defect rows belong to class \(0\). By \go{m1},
+\[
+ \alpha\tr\nu=d^2/2\ne0,\qquad \alpha\tr Y=\alpha\tr(\nu\odot Y)=0 .
+\]
+The first relation excludes \(n=0\). For \(n=1,2\) the last two force
+\(\alpha=0\), since \(Y_j\ne0\) and the \(\nu_j\) are distinct.
+Thus \(3\le n\le m\le4\).
+\carry{For \(n=3\) use \go{m4}. For \(n=4\) use \go{m5}.
+Each case constructs its own \(G\).}
+
+\manynodes{m4}{Here \(n=3\). We still need \(m=4\)}
+\key{Starting point.}{Before the first row \(i_d\) of zero-defect class \(d\)
+we see only class \(0\) and three defect classes. Denote their three nodes,
+defects and sums of input coefficients by \(\nu,Y,\alpha\in\KK^3\),
+respectively. By \go{m3},
+\[
+ \alpha\ne0,\qquad \alpha\tr Y=\alpha\tr(\nu\odot Y)=0 .
+\]}
+
+\hd{Use double roots to cancel the first three defect classes}
+We want \(p_d\) to vanish at \(0,d\) and to satisfy \(\int_0^d p_d=0\).
+It suffices for its primitive to have a double root at each of \(0,d\).
+Take
+\[
+ \Phi_d(X)=X^2(X-d)^2/4,\qquad p_d(X)=\Phi_d'(X)=X(X-d)(X-d/2).
+\]
+As \(p_d(0)=0\) and row \(i_d\) integrates cubics exactly, we have
+\[
+ \alpha\tr p_d(\nu)=\Phi_d(d)=0 .
+\]
+In three dimensions, \(Y,\nu\odot Y\) are independent and lie in the kernel
+of the nonzero row \(\alpha\tr\). They span that kernel. Thus some affine
+polynomial \(l\) satisfies \(p_d(\nu)=l(\diag\nu)Y\). Put
+\[
+ F=p_d(c)-l(C)y\in\E_3,\qquad G=AF\in\E_4 .
+\]
+The vector \(F\) vanishes on the first three defect classes and on
+zero-defect classes \(0,d\). Moreover, on every zero-defect row, \go{m1}
+gives \(G_i=\Phi_d(c_i)\) because \((Ay)_i=(ACy)_i=0\).
+
+\hd{The same construction yields a fourth class and a ninth direction}
+At the first row of class \(e\), \(G_{i_e}=\Phi_d(e)\ne0\).
+By explicitness, some earlier row must have \(F_i\ne0\).
+It can only belong to a fourth defect class. Thus \(m=4\), and the first row
+of the fourth class lies strictly between \(i_d\) and \(i_e\).
+
+Through this first row of the fourth class, \(G=AF\) vanishes.
+All four defect classes have therefore already had a row where \(G\)
+is zero. As \(G\in\E_4\subseteq\Lc\), it vanishes throughout those classes.
+It also vanishes on \(0,d\), leaving only zero-defect classes \(e,f\).
+By \go{a1}, \(L_f(\Phi_d)\ne0\).
+\carry{Now \go{m3} gives \(AG\notin\Lc\), so \(\dim\E_5\ge9\).
+This case is complete. Go to \go{end} without using \go{m5}.}
+
+\manynodes{m5}{Here \(n=4\) from the outset}
+\lead{Starting point.}
+All four defect classes occur before the first row of zero-defect class
+\(d\). Thus \(m=4\), and \go{m3} gives eight independent directions in
+\(\Lc\). We need a \(G\) that passes the test given there.
+
+\hd{Why use two vectors?}
+On every defect row, \go{m1} gives \(y_i=K(c_i)\). Put
+\[
+ F=C\bigl(K(c)-y\bigr)\in\E_3,\qquad
+ g(X)=\int_0^X \xi K(\xi)\dd\xi .
+\]
+The vector \(F\) vanishes on the four defect classes and on zero-defect
+class \(0\). Here the method itself determines \(K\). The possible
+polynomials \(g\) will lie in a two-dimensional space, so we prepare two
+tests. Recall the functional
+\[
+ L_f(p)=\int_0^1(1-X)(1+X-2f)p(X)\dd X .
+\]
+Consider the two vectors
+\[
+ G_1=AF,\qquad G_2=(C-dI)F,\qquad G_1,G_2\in\E_4 .
+\]
+\lead{First vector.} The vector \(F\) vanishes before \(i_d\), so \(G_1\)
+vanishes through \(i_d\). Every defect class has already appeared and
+\(G_1\) is constant within each class. It can therefore be nonzero only
+on zero-defect classes \(e,f\). On any zero-defect row, \go{m1} gives
+\[
+ (G_1)_i=(ACK(c))_i-(ACy)_i=g(c_i).
+\]
+In particular \(g(d)=0\).
+
+\lead{Second vector.}
+The factor \(C-dI\) removes class \(d\) in addition to the four defect
+classes and class \(0\) where \(F\) already vanishes.
+Thus \(G_2\) too is supported on \(e,f\). On zero-defect rows,
+\[
+ (G_2)_i=(c_i-d)c_iK(c_i)=(c_i-d)g'(c_i).
+\]
+
+\hd{The two tests cannot both vanish}
+The polynomial \(g\) has degree at most four, a root of multiplicity at least
+two at \(0\), and a further root \(d\ne0\). Hence
+\[
+ g\in\spn\{X^3(X-d),X^2(X-d)\},\qquad g\ne0 .
+\]
+Nonvanishing follows from \(g'=XK\) and \(K(c_o)=y_o\ne0\).
+On this two-dimensional space, \go{a1} gives a nonzero determinant for
+\[
+ g\ \longmapsto\ \bigl(L_f(g),\,L_f((X-d)g')\bigr).
+\]
+At least one of \(G_1,G_2\) therefore passes the test in \go{m3}.
+\carry{The corresponding \(AG_1\) or \(AG_2\) gives the ninth direction.
+This completes the several-node branch. Only the bound
+\(\dim\E_5\ge9\) is needed in \go{end}.}
+
+\onenode{s1}{Keep every row of the original tableau}
+\key{Goal of this branch.}{Find six vectors with distinct first nonzero
+rows. Then find three independent vectors vanishing on all six rows.
+This argument is independent of the classes, nodes and polynomials \(K,M\)
+in the several-node branch.}
+
+\hd{Cancel the earliest defect}
+By \go{fork}, \(\dim\Rr=2\), \(\dim\W=3\), \(C\Rr\not\subseteq\Rr\).
+Let \(o\) be the first row with nonzero abscissa, and put \(a=c_o\).
+Since \(m=1\), all rows with \(y_i\ne0\) have node \(a\).
+Thus \(Cy=ay\) and \(y_o=-a^2/2\). Put
+\[
+ g=c+\tfrac2a y,\qquad
+ \eps=\tfrac12 Cg-Ag=-\tfrac2a Ay\in\Rr .
+\]
+The vector \(g\) represents the coset \(c+\spn\{y\}\) with row \(o\)
+set to zero. Both \(g,\eps\) vanish through row \(o\). We have
+\[
+ C^j g=C^j c+\tfrac2a a^j y\quad(j\ge0),\qquad
+ b\tr C^jg=\frac1{j+2}\quad(0\le j\le5).
+\]
+Hence \(C^j g\in\E_{\max(j+1,2)}\).
+Call a row \emph{active} when \(g_i\ne0\). It then has \(c_i\ne0\).
+There are at least three distinct active nodes, since the matrix
+\((1/(r+s+2))_{r,s=0}^2\) is invertible and each node contributes at
+most rank one after grouping the moments of \(g\).
+
+\hd{Two independent error directions vanish at row \(o\)}
+Denote the first three distinct active nodes by \(x,t,w\), with first
+active rows \(i_x<i_t<i_w\). The vector \(\eps\) vanishes before \(i_x\),
+and \(\eps_{i_x}=xg_{i_x}/2\ne0\). Since \(o<i_x\), the vectors \(y,\eps\)
+are independent. Using \(Cy=ay\) and \(C\Rr\not\subseteq\Rr\) gives
+\[
+ \Rr=\spn\{y,\eps\},\qquad\W=\spn\{y,\eps,C\eps\}.
+\]
+Only \(y\) is nonzero at \(o\) in these bases. A vector vanishing at \(o\)
+must therefore be a multiple of \(\eps\) in \(\Rr\), or of the form
+\((\alpha I+\beta C)\eps\) in \(\W\).
+
+\key{Five relations.}{For \(P(X)=4-30X+60X^2-35X^3\), there exist a scalar
+\(\gamma\) and polynomials \(B,H,L\) of degree at most one such that
+\[
+ \begin{aligned}
+ Ag&=\tfrac12 Cg-\eps,&ACg&=\tfrac13 C^2g-\gamma\eps,\\
+ AC^2g&=\tfrac14 C^3g+B(C)\eps,& A\eps&=H(C)\eps,\\
+ P(C)g&=L(C)\eps .
+ \end{aligned}
+\]}
+\lead{Check membership.} The differences \(ACg-C^2g/3\) and
+\(AC^2g-C^3g/4\) equal \(z+2Ay-2ay/3\in\Rr\) and
+\(q+2aAy-a^2y/2\in\W\), respectively. Also \(A\eps\in\W\) and
+\(P(C)g=CP(c)+2P(a)y/a\in\W\). All four vectors vanish at \(o\).
+The basis descriptions above give the relations.
+
+\onenode{s2}{Use the first two distinct active nodes \(x,t\)}
+\lead{Inputs from \go{s1}.} A row is active if \(g_i\ne0\).
+The order of \(x,t,w\) is that of first appearance at active rows.
+The coefficients \(\gamma,B,H,L\) are the same in every row, so we can
+determine them from the earliest rows. For reference, the relations are
+\[
+ \begin{aligned}
+ Ag&=\tfrac12 Cg-\eps,& ACg&=\tfrac13 C^2g-\gamma\eps,\\
+ AC^2g&=\tfrac14 C^3g+B(C)\eps,& A\eps&=H(C)\eps,\qquad P(C)g=L(C)\eps .
+ \end{aligned}
+\]
+
+\hd{The first active row receives no active input}
+Before \(i_x\), both \(g\) and \(\eps\) vanish. Hence
+\(Ag,ACg,AC^2g,A\eps\) all vanish at \(i_x\).
+Substitution of \(\eps_{i_x}=xg_{i_x}/2\) gives
+\[
+ \gamma=2x/3,\qquad B(x)=-x^2/2,\qquad H(x)=0,\qquad
+ P(x)=xL(x)/2 .
+\]
+
+\hd{Through row \(i_t\), all earlier active inputs have node \(x\)}
+For \(i\le i_t\), the vectors \(Cg\) and \(xg\) agree in every earlier row.
+Thus \((ACg)_i=x(Ag)_i\). With \(u=c_i\), the first two relations yield
+\[
+ \tfrac13u^2g_i-\tfrac{2x}{3}\eps_i
+ =x\bigl(\tfrac12u g_i-\eps_i\bigr),
+ \qquad
+ \boxed{\eps_i=\frac{u(3x-2u)}{2x}g_i\quad(i\le i_t).}
+\]
+In particular \(\eps_i=xg_i/2\) at every row strictly before \(i_t\).
+Therefore
+\[
+ (Ag)_{i_t}=\frac{t(t-x)}{x}g_{i_t},\qquad
+ (A\eps)_{i_t}=\frac x2(Ag)_{i_t}=\frac{t(t-x)}2g_{i_t}\ne0 .
+\]
+As \(A\eps=H(C)\eps\), this forces \(\eps_{i_t}\ne0\).
+The boxed formula now shows that \(D:=3x-2t\ne0\), justifying division by \(D\).
+
+\hd{Two values determine each affine polynomial}
+Write \(\delta=x/D\). From \(H(t)\eps_{i_t}=(A\eps)_{i_t}\) we get
+\(H(t)=\delta(t-x)\). Similarly \((AC^2g)_{i_t}=x^2(Ag)_{i_t}\), so
+\[
+ B(t)\,\frac{tD}{2x}=xt(t-x)-t^3/4.
+\]
+Interpolating with the values at \(x\) gives
+\[
+ H(X)=\delta(X-x),\qquad B(X)=-\tfrac12\bigl[x^2+\delta(t-x)(X-x)\bigr].
+\]
+\carry{We now have \(\gamma,B,H\). For \(L\) we retain only
+\(P(x)=xL(x)/2\). The boxed formula gives the error through row \(i_t\).
+We next locate the first row where this prediction fails.}
+
+\onenode{s3}{Two identities from \(i_t\) to \(i_w\)}
+\hd{Two vectors that record the first changes}
+Subtract the prediction in \go{s2} from the actual \(\eps\) to obtain
+the deviation \(Z\). Use \(N\) to detect the third active node. Put
+\[
+ Z=\eps-\frac{1}{2x}C(3xI-2C)g,\qquad N=(C-xI)(C-tI)g .
+\]
+The vector \(Z\) vanishes through \(i_t\). Its first nonzero row marks the
+first failure of the prediction. The vector \(N\) first becomes nonzero at
+\(i_w\), since its two factors remove all inputs at nodes \(x,t\).
+We will show that \(Z\) becomes nonzero earlier.
+
+\key{Propagation of the deviation.}{For every \(i\le i_w\), with \(u=c_i\),
+\[
+ \begin{aligned}
+ (AZ)_i&=(u-t)Z_i,\\
+ 2\bigl[3(t-x)u+t(5x-4t)\bigr]Z_i&=3uN_i .
+ \end{aligned}
+\]
+The first equation restricts the node at which a deviation can first
+occur. The second ensures there is a deviation.}
+\lead{Derivation.}
+The only active nodes before \(i_w\) are \(x,t\), so through row \(i_w\)
+we have
+\[
+ (AN)_i=0,\qquad
+ (AC^2g)_i=(x+t)(ACg)_i-xt(Ag)_i .
+\]
+Eliminate the inputs with the relations in \go{s1} and the coefficients
+in \go{s2}. For the unrestricted identities and the substitution
+\((AN)_i=0\), see \go{a2}. The displayed propagation equations hold
+throughout this initial range even if some earlier \(Z\)-entries are nonzero.
+
+\hd{Start at the third node, then return to the first deviation}
+\lead{A deviation must occur.}
+At \(i=i_w\) the right side of the second equation is \(3wN_{i_w}\ne0\),
+so \(Z_{i_w}\ne0\).
+
+\lead{The first deviation is at \(t\).}
+Let \(j\) be the first nonzero row of \(Z\). By the
+\jump{g3}{first nonzero row rule}, \((AZ)_j=0\). The first equation gives
+\((c_j-t)Z_j=0\), so \(c_j=t\). Since \(w\ne t\), we have
+\[
+ i_t<j<i_w .
+\]
+\lead{This fixes the ratio of the two nodes.}
+We have \(N_j=0\). At \(u=t\) the second equation gives
+\(2t(2x-t)Z_j=0\). As \(tZ_j\ne0\), we obtain \(t=2x\).
+
+Substituting \(t=2x\) back into the second equation at \(i_w\) and
+cancelling \(w-t\ne0\) yields
+\[
+ Z_{i_w}=\frac{w(w-x)}{2x}g_{i_w},
+ \qquad \eps_{i_w}=\frac{w(t-w)}{t}g_{i_w}.
+\]
+\carry{There are two rows at \(t\). At \(i_t\) we have \(Z=0,\ g\ne0\).
+At \(j\) we have \(Z\ne0\). We have never divided by \(g_j\), which may be zero.}
+
+\onenode{s4}{Determine three nodes and count six directions}
+\hd{Two independent constraints at a single node}
+By \go{s3}, \(i_t<j<i_w\) and \(c_j=t=2x\).
+At every row with node \(t\), \(\eps_i-Z_i\) is the same fixed multiple
+of \(g_i\). Hence
+\[
+ \det\begin{pmatrix}g_{i_t}&\eps_{i_t}\\g_j&\eps_j\end{pmatrix}
+ =g_{i_t} Z_j\ne0 .
+\]
+Now apply the remaining relation \(P(C)g=L(C)\eps\) of \go{s1} to these
+two rows. The displayed matrix annihilates the column with entries
+\(P(t),-L(t)\). Both coefficients must vanish, so
+\[
+ P(t)=0,\qquad L(t)=0,\qquad x=t/2 .
+\]
+\hd{Only one choice remains for the third active node}
+Since \(\deg L\le1\), the relation \(P(x)=xL(x)/2\) of \go{s2} and \(t=2x\)
+give
+\[
+ L(X)=-\frac{2P(x)}{x^2}(X-t).
+\]
+Use \(P(C)g=L(C)\eps\) once more at row \(i_w\). By \go{s3},
+\[
+ P(w)=L(w)\frac{w(t-w)}{t},\qquad
+ x^3P(w)=w(w-t)^2P(x).
+\]
+The cubic equation already has roots \(x,t\).
+By the factorization in \go{a3}, its leading coefficient is nonzero.
+Since \(w\ne x,t\), we conclude
+\[
+ \boxed{w=\dfrac{-39+241t-210t^2}{19}} .
+\]
+
+\hd{A triangular minor on six rows}
+Take the following six vectors as columns. Each column vanishes before its
+indicated row and has a nonzero value there.
+\par\smallskip
+{\renewcommand{\arraystretch}{1.28}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}ccccccc@{}}
+\toprule
+Column & \(\one\) & \(y\) & \(g\) & \((C-xI)g\) & \(Z\) & \(N\)\\
+\midrule
+First nonzero row & \(1\) & \(o\) & \(i_x\) & \(i_t\) & \(j\) & \(i_w\)\\
+Value & \(1\) & \(-a^2/2\) & \(g_{i_x}\) & \((t-x)g_{i_t}\) & \(Z_j\) & \(N_{i_w}\)\\
+\bottomrule
+\end{tabular*}\par}
+\smallskip
+All six columns lie in \(\E_5\). Indeed \(\eps\in\Rr\subseteq\E_3\)
+and \(g,Cg,C^2g\in\E_3\). The selected rows give a lower triangular
+submatrix with nonzero diagonal.
+\carry{We have six independent directions. The only vector in their span
+that vanishes on all six rows is zero. We now seek three independent
+vectors in the common kernel of these row evaluations.}
+
+\onenode{s5}{The coefficients \(\gamma,B,H,L\) are no longer needed}
+\hd{Remove all three initial active nodes}
+From \go{s4} we have \(P(t)=0\), \(x=t/2\) and
+\(w=(-39+241t-210t^2)/19\). Define
+\[
+ G(X)=X(X-x)(X-t)(X-w),\qquad
+ U=(C-xI)(C-tI)(C-wI)g .
+\]
+The vector \(g\) already vanishes at row \(o\), and the three factors
+remove every early active node. Thus \(U\) vanishes through \(i_w\).
+By \(C^j g=C^j c+2a^j y/a\) from \go{s1},
+\(U\in\E_4\) and \(CU,AU\in\E_5\).
+By the \jump{g3}{first nonzero row rule}, all three vectors vanish
+on the six rows
+\[
+ 1,\quad o,\quad i_x,\quad i_t,\quad j,\quad i_w .
+\]
+\hd{Two moments distinguish the first two directions}
+Define the moments \(m_j=\int_0^1 X^jG(X)\dd X\) for \(j=0,1,2\). Since \(b\tr C^j g=1/(j+2)\) for \(0\le j\le5\), termwise
+evaluation gives \(b\tr C^jU=m_j\) for \(0\le j\le2\). Thus
+\[
+ \begin{pmatrix}b\tr\\b\tr C\end{pmatrix}
+ \begin{pmatrix}U&CU\end{pmatrix}
+ =\begin{pmatrix}m_0&m_1\\m_1&m_2\end{pmatrix},
+ \qquad \Delta=m_0m_2-m_1^2\ne0 .
+\]
+See \go{a3} for the exact nonvanishing calculation. It follows that
+\(U,CU\) are independent, and the only vector in their span annihilated
+by both \(b\tr,b\tr C\) is zero.
+
+\hd{The third direction has both moments zero}
+The two moments of \(AU\) follow from \go{g1}. By \go{a3} they satisfy
+\[
+ \begin{pmatrix}b\tr\\b\tr C\end{pmatrix}AU
+ =\binom{m_0-m_1}{(m_0-m_2)/2}
+ =\lambda\binom{m_1-wm_0}{m_2-wm_1},\qquad
+ \lambda=3-\tfrac{35}{2}t+\tfrac{245}{12}t^2\ne0 .
+\]
+Consequently \(V=AU-\lambda(C-wI)U\) satisfies \(b\tr V=b\tr CV=0\).
+It remains to check \(V\ne0\).
+
+Since \(U\ne0\), let \(i\) be its first nonzero row.
+Explicitness gives \((AU)_i=0\). The factor \(c_i-w\) in \(U_i\)
+forces \(c_i\ne w\). Thus
+\[
+ V_i=-\lambda(c_i-w)U_i\ne0 .
+\]
+\key{The one-node branch is complete.}{The vectors \(U,CU,V\) are
+independent and vanish on the six rows of \go{s4}. Together with the six
+earlier columns they give \(6+3=9\) independent directions. Only the bound
+\(\dim\E_5\ge9\) is needed in \go{end}.}
+
+\topic{end}{general}{mint}{Return to the general hypotheses}{Specialize to \(s=9\) only at the end}
+\hd{Combine the three counts}
+For every explicit tableau of order at least seven, \go{g2} defines
+\(k=\dim\W\), and \go{fork} proves \(k\ge3\).
+Only for \(k=3\) do we need \(m=\#\{c_i:y_i\ne0\}\).
+Each row of the table gives the same lower bound independently.
+\par\smallskip
+{\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\linewidth}{@{}p{29mm}L>{\raggedright\arraybackslash}p{48mm}@{}}
+\toprule
+Hypotheses & Source of nine independent directions & Last step\\\midrule
+\(k\ge4\) & Four polynomial directions, at least four in \(\W\), and
+one from strict growth. & \go{g3}\\
+\(k=3,\ m\ge2\) & Eight directions constant within classes and
+one that varies within a class. & \go{m4} or \go{m5}\\
+\(k=3,\ m=1\) & A triangular minor on six rows and three independent
+vectors vanishing on those rows. & \go{s5}\\
+\bottomrule
+\end{tabularx}\par}
+\smallskip
+There is no missing case \(m=0\), since \(y_o=-c_o^2/2\ne0\) at the first
+nonzero abscissa. We have proved for any number of stages that
+\[
+ \boxed{\dim\E_5=\rank\Psi\ge9,\qquad s\ge9.}
+\]
+The directions we exhibited can be linear combinations of tree vectors.
+Since they are in the column space, the definition of column rank allows
+us to select nine independent columns from the original 37.
+
+\hd{Now take \(s=9\)}
+Then \(\Psi\) has full row rank, so \(\E_5=\KK^9\).
+Write the first identity of \go{g1} as
+\[
+ \bigl(b\tr A-b\tr(I-C)\bigr)v=0\qquad(v\in\E_5).
+\]
+It now holds for every \(v\in\KK^9\). The row vector in parentheses is
+zero. Taking its transpose gives
+\[
+ \boxed{D(1)\qquad A\tr b=(I-C)b=b\odot(\one-c).}
+\]
+\lead{Last stage.} If \(b_9=0\), deleting the last stage leaves every
+order condition unchanged. Explicitness makes the preceding eight stages
+independent of it. This would give an eight-stage tableau of order at least
+seven, contrary to the bound just proved. Hence \(b_9\ne0\). The last
+column of \(A\) vanishes, so the ninth component of \(D(1)\) gives \(c_9=1\).
+
+\lead{Second stage.} If \(c_2=0\), then \(a_{21}=0\), so the first two
+rows of \(A\) vanish. The tree recursion makes the first two entries of
+every stage vector equal. This contradicts full row rank of \(\Psi\).
+Thus \(c_2\ne0\).
+
+\note{Scope of the conclusion.}{The proof places no initial restriction on
+\(b_2\). Statements such as \(k=3\), \(m=4\) and \(t=2x\) have their own
+hypotheses and cannot be asserted here for all nine-stage tableaux.
+The existing Lean development proves the original theorem. This direct
+count changes several local arguments and has not been formalized
+lemma by lemma.}
+
+\app{a1}{For \go{m4} and \go{m5}}
+Let \(P(X)=4-30X+60X^2-35X^3\), with distinct roots \(d,e,f\) ordered
+by first appearance of their zero-defect classes.
+The calculation below covers all six permutations. Set
+\[
+ L_f(g)=\int_0^1(1-X)(1+X-2f)g(X)\dd X,\qquad
+ L_f(X^j)=\frac{1-2f}{j+1}+\frac{2f}{j+2}-\frac1{j+3}.
+\]
+
+\hd{Two quantities to check}
+\lead{Three classes first.}
+Dropping the factor \(1/4\) in \(\Phi_d=X^2(X-d)^2/4\), put
+\[
+ D_1(d,f)=L_f(X^2(X-d)^2)
+ =-\frac{35d^2f-28d^2-42df+35d+14f-12}{210}.
+\]
+\lead{Four classes first.}
+With \(p_1=X^3(X-d)\) and \(p_2=X^2(X-d)\), the required determinant is
+\[
+ D_2(d,f)=\det
+ \begin{pmatrix}
+ L_f(p_1)&L_f(p_2)\\
+ L_f((X-d)p_1')&L_f((X-d)p_2')
+ \end{pmatrix}.
+\]
+The monomial formula above suffices to compute both quantities.
+Their degrees in \(f\) are at most one and two, respectively.
+
+\hd{Check both remaining roots at once}
+Fix \(d\). By Vieta's formulas,
+\[
+ e+f=12/7-d,\qquad ef=d^2-12d/7+6/7 .
+\]
+Divide \(D_i(d,Y)\) by \((Y-e)(Y-f)\) and retain the remainder
+\(\alpha Y+\beta\). Then
+\[
+ D_i(d,e)D_i(d,f)=\alpha^2ef+\alpha\beta(e+f)+\beta^2 .
+\]
+This is a polynomial in \(d\) with rational coefficients. Reducing
+higher powers by \(P(d)=0\) gives
+\[
+ \begin{aligned}
+ -35 D_1(d,e)D_1(d,f)&=-d(25d-16)/6300,\\
+ 35^2 D_2(d,e)D_2(d,f)&=(75d^2-90d+26)/13230000.
+ \end{aligned}
+\]
+The factors \(-35\) and \(35^2\) are harmless normalizations.
+Each right side is a nonzero rational polynomial of degree less than
+three. By irreducibility in \go{g2}, each is nonzero at every root of \(P\).
+
+\key{Application.}{In \go{m4}, use \(L_f(\Phi_d)=D_1(d,f)/4\ne0\).
+In \go{m5}, use \(D_2(d,f)\ne0\) to see that the two linear tests have
+trivial common kernel. Neither the numerical order of the nodes nor the
+signs of the weights enter this argument.}
+
+\app{a2}{For \go{s2} and \go{s3}}
+\lead{Work in a single row.}
+Put \(u=c_i,\ v=g_i,\ e=\eps_i,\ D=3x-2t\), where \(xD\ne0\).
+The symbols \(L_1,L_2,L_3,L_\eps\) below denote scalar entries in this
+row. Recall
+\[
+ H(u)=\frac{x(u-x)}D,\qquad
+ B(u)=-\frac12\left[x^2+\frac{x(t-x)(u-x)}D\right].
+\]
+\hd{Step 1.\quad Express all inputs in terms of \(v,e\)}
+By \go{s1} and \go{s2},
+\[
+ \begin{alignedat}{3}
+ L_1&=(Ag)_i     &&=uv/2-e,\\
+ L_2&=(ACg)_i    &&=u^2v/3-2xe/3,\\
+ L_3&=(AC^2g)_i  &&=u^3v/4+B(u)e,\\
+ L_\eps&=(A\eps)_i &&=H(u)e .
+ \end{alignedat}
+\]
+The deviation and the vector removing nodes \(x,t\) have entries
+\[
+ Z_i=e-\frac{u(3x-2u)}{2x}v,\qquad N_i=(u-x)(u-t)v .
+\]
+
+\hd{Step 2.\quad Derive two identities valid in every row}
+Expand \(N,Z\) and substitute the four inputs above. With
+\(T(u)=3(t-x)u+t(5x-4t)\), first compute
+\[
+ \begin{aligned}
+ (AN)_i&=L_3-(x+t)L_2+xtL_1\\
+ &=\left(\frac{u^3}{4}-\frac{x+t}{3}u^2+\frac{xt}{2}u\right)v
+       -\frac{xT(u)}{6D}\,e .
+ \end{aligned}
+\]
+Substitute \(e=Z_i+u(3x-2u)v/(2x)\) and collect coefficients.
+For the other identity combine \((AZ)_i=L_\eps-\tfrac32 L_2+L_3/x\)
+with \((AN)_i\). This gives
+\[
+ \boxed{\begin{aligned}
+ \tfrac{12D}{x}(AN)_i &=3u N_i-2T(u)Z_i,\\
+ x(AZ)_i+3(AN)_i&=x(u-t)Z_i.
+ \end{aligned}}
+\]
+Both equalities use only linearity and scalar algebra. Neither requires
+any entry of \(Z\) to vanish.
+
+\hd{Step 3.\quad Set the input to zero only in the initial rows}
+Since \(N\) first becomes nonzero at \(i_w\), we have \((AN)_i=0\)
+for \(i\le i_w\). The two boxed identities immediately give the propagation
+equations of \go{s3}.
+
+\note{Return to the argument.}{In \go{s3} resume at the third node and
+then return to the first deviation. Beyond \(i_w\) the terms involving
+\((AN)_i\) must be retained.}
+
+\app{a3}{For \go{s4} and \go{s5}}
+\hd{Determine the third node}
+Here \(P(X)=4-30X+60X^2-35X^3\), \(P(t)=0\), and \(x=t/2\).
+All computations in \(t\) take place in \(\mathbb Q[t]/(P)\).
+For hand calculation it suffices to use repeatedly
+\[
+ t^3=(4-30t+60t^2)/35 .
+\]
+Put \(W_t=(-39+241t-210t^2)/19\). Expand and reduce each coefficient
+of \(Y\) to obtain
+\[
+ x^3P(Y)-Y(Y-t)^2P(x)
+ =-(15t^2-15t+4)(Y-x)(Y-t)(Y-W_t).
+\]
+The leading factor is nonzero by \go{g2}. Hence \(w\ne x,t\) leaves only
+\(w=W_t\). The argument works for each root \(t\) without selecting one
+numerically.
+
+\hd{How the two moments fix the last coefficient}
+Take \(w=W_t,\ G(X)=X(X-x)(X-t)(X-w)\). Termwise integration gives
+\[
+ m_j=\frac1{j+5}-\frac{x+t+w}{j+4}
+       +\frac{xt+xw+tw}{j+3}-\frac{xtw}{j+2},\qquad j=0,1,2.
+\]
+The same reduction gives
+\[
+ \Delta=m_0m_2-m_1^2=\frac{26911t^2-50650t+23852}{84907200}\ne0.
+\]
+To match the two moments of \(AU\) by a combination of \(U,CU\), solve
+\[
+ \begin{pmatrix}m_0&m_1\\m_1&m_2\end{pmatrix}
+ \binom{\lambda_0}{\lambda_1}
+ =\binom{m_0-m_1}{(m_0-m_2)/2}.
+\]
+Cramer's rule, or substitution followed by reduction modulo \(P(t)\), gives
+\[
+ \lambda_1=\lambda=3-\tfrac{35}{2}t+\tfrac{245}{12}t^2,\qquad
+ \lambda_0=-w\lambda.
+\]
+Both \(\Delta\) and \(\lambda\) are nonzero because no nonzero rational
+quadratic vanishes at a root of \(P\).
+
+\key{Why the coefficient matters.}{We have
+\(\lambda_0+\lambda_1X=\lambda(X-w)\).
+Since \(U\) contains the factor \(C-wI\), its first nonzero entry
+has \(c_i\ne w\). The unique root of the matching affine polynomial is
+precisely \(w\). This proves that the third direction in \go{s5} is nonzero.}
+\note{Reproducing the calculation.}{For the two moment equations,
+subtract the right side after substitution, clear the constant denominators
+and replace each \(t^3\) by the quadratic above. Both remainders vanish.
+The checks in these three appendices use only rational arithmetic and
+polynomial identities.}
+
+\topic{a4}{ink}{pale}{Comparison only. The direct proof is complete}{\go{index}}
+\hd{Where the earlier low-rank assumption entered}
+The sum proof began by assuming \(\dim\E_5\le8\).
+By \go{g3} this implies \(\dim\E_4\le7\). In turn \go{g2} gives \(k\le3\).
+Both strict growth and the direct sum hold independently of that assumption.
+Combining them with the general bounds in \go{fork} gives
+\[
+ \underbrace{\dim\E_5\le8}_{\text{earlier assumption}}
+ \quad\Longrightarrow\quad
+ \underbrace{\dim\E_4=7\quad\Longleftrightarrow\quad k=3}_{\text{case treated separately here}} .
+\]
+The direct proof never reverses the first arrow. At \(k=3\) each branch
+actually constructs nine independent directions.
+
+\hd{Why four tests can replace the thirteen generators}
+Write the space used in the sum proof as
+\[
+ W_0=\Rr+C\Rr+A\Rr+\spn\{q,\ y\odot y,\ CP(c)\}.
+\]
+By \go{g2}, \(W_0\subseteq\W\). We show that \(W_0=\W\) for every explicit
+tableau of order at least seven, with no restriction on \(k\).
+
+\lead{Through order four.}
+The eight tree vectors are
+\(\one,c,Cc,Ac,C^2c,CAc,ACc,A^2c\). Substituting the definitions of
+\(y,z\) gives \(\E_3=\Pc_3(c)+\Rr\). A single child at the root gives
+an application of \(A\). A leaf child gives a factor \(c\) under
+componentwise multiplication. The only remaining tree of order five
+has two subtrees of order two. Therefore
+\[
+ \E_4=\E_3+C\E_3+A\E_3+\spn\{(Ac)\odot(Ac)\}.
+\]
+\lead{Through order five.}
+Since \(CP(c)=4c-30Cc+60C^2c-35C^3c\), the fourth power \(C^3c\) belongs
+to \(\Pc_3(c)+W_0\). By the definitions of \(y,z,q\), this sum also contains
+\(A\Pc_3(c)\). The remaining column satisfies
+\[
+ (Ac)\odot(Ac)=y\odot y+C^2y+\tfrac14 C^3c .
+\]
+Thus \(\E_4=\Pc_3(c)+W_0\). Comparing with the direct sum in \go{g2}
+gives \(W_0=\W\). This equality concerns \(\W\) alone. Throughout this
+guide \(\Rr\) is defined by its four generators.
+
+\hd{Two further changes}
+\lead{Step 7 of the sum proof.}
+In \go{m3}, the functional \(\Lambda\) detects variation within a class.
+Once eight independent class-constant vectors have been found, a nonzero
+test value directly supplies a ninth direction.
+
+\lead{Step 8 of the sum proof.}
+In \go{s1} take \(h=\one+2y/a^2\). Then \(h_o=0\) and \(Ch=g\).
+On the retained rows, \(g,\eps\) correspond to the earlier node times
+\(h\) and the error \(E\), respectively. Both extend by zero at row \(o\).
+The identities in \go{s3} handle the first deviation, and \go{s5} gives
+the last three vectors explicitly.
+
+\end{document}

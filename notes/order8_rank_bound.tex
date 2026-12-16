@@ -1,0 +1,528 @@
+% Compile twice with XeLaTeX or pdfLaTeX.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=21mm,top=17mm,bottom=20mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,booktabs,xcolor}
+\definecolor{navy}{HTML}{173653}
+\definecolor{teal}{HTML}{046961}
+\usepackage[colorlinks=true,linkcolor=teal]{hyperref}
+\hypersetup{pdftitle={A rank bound at order eight and an eleven-stage example},pdfauthor={}}
+\newcommand{\E}{\mathcal E}
+\newcommand{\Rr}{\mathcal R}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\tr}{^{\mathsf T}}
+\newcommand{\od}{\odot}
+\newcommand{\ep}{\varepsilon}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\I}{\mathcal I}
+\newcommand{\B}{\mathcal B}
+\newcommand{\J}{\mathcal J}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\dest}[2]{\clearpage\pdfbookmark[0]{#2}{bk#1}\hypertarget{#1}{}
+{\small\sffamily\bfseries\color{teal}EXPLICIT RUNGE--KUTTA METHODS\hfill ORDER EIGHT\quad / \quad #1}\par
+{\LARGE\bfseries\color{navy}#2}\par}
+\newcommand{\lead}[1]{\par\smallskip\textcolor{teal}{\textbf{#1.}}\enspace}
+\newcommand{\link}[2]{\hyperlink{#1}{#2}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\linespread{1.09}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\begin{document}
+\setlength{\abovedisplayskip}{5pt}
+\setlength{\belowdisplayskip}{5pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{3pt}
+\dest{1}{A rank bound at order eight}
+\lead{Claim for review}
+Every explicit Runge--Kutta method of classical order at least eight has
+\(\dim\E_6\ge11\), for any number of stages. Hence \(s\ge11\), and \(D(1)\)
+is necessary for \(s=11\). No sign condition or distinctness assumption is used.
+The \link{7}{exact example} has eleven stages, order eight, all weights nonzero,
+\(b_2=-1/10\), and \(\dim M'_4=3\). Its verification is independent of the rank proof. A \link{9}{five-parameter local family} passes through this point.
+The proof includes small exact eliminations. It has not been formalized or externally reviewed.
+
+\lead{Convention}
+Let \(A\) be strictly lower triangular, \(c=A\one\), \(C=\operatorname{diag}(c)\).
+A scalar next to a matrix in a sum denotes a scalar multiple of the identity.
+Use \(\od\) for componentwise products.
+Start with the leaf vector \(\one\). At each root multiply the child vectors
+after applying \(A\) to each, componentwise. Let \(\E_j\) span all such columns
+through \(j\) edges. In the polynomial model replace \(\one,C,A,\od\) by
+\(1,X,\I,\) and multiplication, where \((\I F)(X)=\int_0^X F\). Write
+\(\B F=\int_0^1 F\). A model is attached to an expression. Uniqueness is unnecessary.
+If \(v\in\E_j\) has model \(F\) using at most \(j\) edges, the order conditions give
+\[
+ b\tr C^k v=\B(X^k F)\quad(j+k\le7),\qquad
+ b\tr p(C)Av=b\tr \left(\int_X^1p(u)\dd u\right)(C)v\quad(j+\deg p\le6).
+\]
+The latter follows by integrating in the opposite order.
+Full rank of \(\E_6\) thus gives \(b\tr A=b\tr(I-C)\).
+
+\lead{Strict growth}
+For \(E=\E_j,\ j\le5\), it suffices to consider \(CE\subseteq E\).
+Project by abscissa using polynomials in \(C\).
+With \(\lambda=b\tr(I-C)\), take \(v\in E\) with \(Cv=uv\), \(\lambda v\ne0\)
+and latest possible first nonzero row \(i\). This is possible since \(\lambda\one=1/2\).
+Projection shows that \(\lambda\) kills all vectors of \(E\) zero through \(i\).
+Yet \(Av\) is zero through \(i\) and \(\lambda Av=(1-u)\lambda v/2\ne0\).
+Thus \(\dim\E_{j+1}>\dim E\).
+
+\lead{Defects}
+Let \(M'_j\) consist of values of expressions through \(j\) edges with zero model.
+Put \(y=Ac-Cc/2,\ z_k=AC^{k-2}c-C^{k-1}c/k\) for \(k=3,4\).
+Expanding the first 17 trees gives
+\[
+ \Rr=M'_3=\spn\{y,Cy,z_3,Ay\},\qquad
+ M'_4=\Rr+C\Rr+A\Rr+\spn\{z_4,y\od y\}.
+\]
+The first coordinate and \(b\tr C^j\) for \(0\le j\le3\) kill \(M'_4\)
+and separate \(\PP_4(c)\), polynomial evaluations of degree at most four.
+Remove the constant and use the Gram matrix for \(1,X,X^2,X^3\) with weight \(X\).
+Hence \(\E_4=\PP_4(c)\oplus M'_4\).
+
+Let \(a=c_o\) be the first nonzero abscissa. Then \(y_o=-a^2/2\).
+If \(y,Cy\) are dependent, \(Cy=ay\). Now \(g=c+2y/a\) vanishes through \(o\),
+\(b\tr g=1/2\), and \(Cg/2-Ag=-2Ay/a\) is nonzero at the first nonzero row of \(g\).
+Thus \(\dim\Rr\ge2\).
+
+\dest{2}{A test at the last pivot}
+\lead{The only possible failure}
+If \(C\Rr\subseteq\Rr\), choose \(h\in\one+\Rr\) vanishing on the pivot rows of \(\Rr\).
+Pivot rows are where the rank on the initial segment increases.
+Since \(C^j(h-\one)\in\Rr\), we have \(b\tr C^j h=1/(j+1)\) through degree seven.
+The Hilbert matrix of size four gives at least four distinct nodes on the support.
+Write \(x,t\) for the first two distinct nonzero ones.
+For \(p=X\) and \(p=X(X-x)(X-x/2)\) respectively, the vectors
+\[
+ (\I p)(C)h-Ap(C)h\in M'_4
+\]
+first become nonzero at the corresponding two nonpivot rows. For membership replace
+\(h\) by \(\one\) and note the change is in \(\Rr+A\Rr\). For the second pivot use
+\(\I p=X^2(X-x)^2/4\). These directions are independent modulo \(\Rr\), since
+each nonzero vector in \(\Rr\) starts at a pivot. Thus \(\dim M'_4\ge4\) here.
+
+Otherwise \(\dim M'_4\ge\dim\Rr+1\ge3\). By strict growth a failure requires
+\[
+ \boxed{(\dim\E_4,\dim\E_5,\dim\E_6)=(8,9,10)},\qquad
+ \dim\Rr=2,\quad M'_4=\Rr+C\Rr,\quad \dim M'_4=3 .
+\]
+We exclude the triple. We leave open whether \(\dim\E_5=9\) alone is possible.
+
+\lead{Last-pivot lemma under the boxed hypothesis}
+Put \(m(v)=(b\tr v,b\tr Cv,b\tr C^2v)\tr\),
+\(H(q)=q_0q_2-q_1^2\), and
+\(\J v=CAv-ACv-A^2v\).
+Let \(f\in\E_4\) start at row \(i\), with rank eight already attained through \(i\).
+Set \(r=c_i,\ h=(C-r)f\).
+Then \(h,Af\) are dependent. If both are nonzero, then
+\[
+ H(m(h))=H(m(Af))=0.
+ \qquad\text{In all cases}\qquad H(m(f))H(m(Af))=0 .
+\]
+Indeed \(h,Af\) vanish through \(i\), leaving at most one dimension in \(\E_5\).
+Write \(Af=\alpha h\ne0\) when both are nonzero.
+If \(H(m(Af))\ne0\), then \(Af,CAf\) make \(b\tr,b\tr C\) jointly injective
+on the subspace of \(\E_6\) zero through \(i\), of dimension at most two.
+The model of \(\J f\) is zero by \(X\I F=\I(XF)+\I^2F\).
+Thus
+\[
+ 0=\J f=\alpha(C-r)h-(1+\alpha)Ah.
+\]
+This is impossible at the first nonzero row of \(h\). Finally \(h=0\)
+implies \(H(m(f))=0\).
+
+\lead{Two branches}
+Count distinct abscissae on the support of \(y\), denoting their number by \(m_y\).
+The \link{3}{one-abscissa branch} uses three moment columns and this lemma.
+The \link{5}{other branch} uses evaluation on classes.
+Exact polynomial checks S1--S3 and M1--M5 are in \texttt{certificate.py}.
+In each unit-ideal check the stated polynomials generate \(1\) over \(\mathbb Q\).
+A variable \(\eta\) with \(\eta d-1=0\) encodes the exclusion \(d\ne0\).
+
+\dest{3}{One defect abscissa and a repeated node}
+\lead{Only the three-dimensional defect hypothesis so far}
+Suppose \(m_y=1,\ Cy=ay\). Use \(g=c+2y/a\) and
+\(\ep=Cg/2-Ag=-2Ay/a\).
+Now \(\Rr=\spn\{y,\ep\},\ M'_4=\spn\{y,\ep,C\ep\}\).
+Testing at row \(o\) eliminates the \(y\) coefficient in each error and gives
+\[
+ Ag=Cg/2-\ep,\quad ACg=C^2g/3-\gamma\ep,\quad
+ AC^2g=C^3g/4+B(C)\ep,\quad A\ep=L(C)\ep
+\]
+with \(B,L\) affine. Note \(C^jg=C^jc+2a^{j-1}y\).
+Thus its model is \(X^{j+1}\), and for \(j\ge1\) it uses at most \(j+1\) edges.
+
+Call a row active when \(g_i\ne0\).
+The moments \(b\tr C^j g=1/(j+2)\) for \(0\le j\le5\) give at least three distinct
+active nodes, all nonzero. Let \(x,t,w\) be the first three, with first active rows
+\(i_x,i_t,i_w\).
+Row \(i_x\) gives \(\gamma=2x/3\).
+Through \(i_t\), \(ACg=xAg\), giving \(\ep_i=c_i(3x-2c_i)g_i/(2x)\).
+At \(i_t\), \((A\ep)_i=x(Ag)_i/2=t(t-x)g_i/2\ne0\), so \(D=3x-2t\ne0\).
+Interpolation at \(x,t\), using \(AC^2g=x^2Ag\) there, yields
+\[
+ L(X)=x(X-x)/D,\qquad B(X)=-[x^2+x(t-x)(X-x)/D]/2.
+\]
+Define \(Z=\ep-C(3x-2C)g/(2x),\ N=(C-x)(C-t)g\).
+Direct substitution gives
+\[
+ xAZ+3AN=x(C-t)Z,\qquad
+ (12D/x)AN=3CN-2[3(t-x)C+t(5x-4t)]Z .
+\]
+Through \(i_w\) we have \(AN=0\), so \(Z_{i_w}\ne0\).
+At the first nonzero row \(j\) of \(Z\), the first equation forces \(c_j=t\).
+Thus \(i_t<j<i_w\) and the second equation gives \(t=2x\). Consequently
+\[
+ AZ=(x-C/2)Z+\frac{3}{4x}CN,\qquad
+ AN=\frac x2(C-t)Z-\frac14 CN .
+\]
+In particular \(\ep_{i_w}=w(t-w)g_{i_w}/t\ne0\). The same nonvanishing holds
+at \(i_x,i_t\). Hence an eleven-stage tableau with \(y\) supported just on row two
+and \(a_{i2}=0\) for \(i\ge5\) cannot have \(\dim M'_4=3\).
+
+\lead{Six initial directions}
+The columns \(\one,y,g,(C-x)g,Z,N\in\E_4\) start at
+\(1,o,i_x,i_t,j,i_w\), respectively.
+Write \(T_k\) for the subspace of \(\E_k\) vanishing through \(i_w\).
+Then \(\dim T_4\le2\), with equality because
+\[
+ U=(C-w)N,\quad V=AN\quad\text{have models}\quad
+ U_*=(X-w)n,\quad V_*=\I n=X^2(X-2x)^2/4
+\]
+where \(n=X(X-x)(X-2x)\).
+These polynomials are independent at degree at most four, so the five tests
+separate their span. In particular \(T_4=\spn\{U,V\}\).
+
+\dest{4}{Separating the two last directions}
+\lead{Now assume the boxed dimensions}
+Then \(\dim T_5\le3\).
+For \(M(F)=(\B F,\B(XF),\B(X^2F))\tr\), set
+\[
+ (u,v,j,a_0,b_0)=(M(U_*),M(V_*),M(XU_*),M(\I U_*),M(\I V_*)).
+\]
+These are the moment vectors of \(U,V,CU,AU,AV\). Write
+\(h_0=M(XV_*)=wv+a_0+b_0\) and \([p,q,r]=\det[p\ q\ r]\).
+
+\lead{Three checks over the rationals}
+The following hold for every \(x\ne0\) and arbitrary \(w\).
+\[
+\begin{array}{ll}
+ {\rm S1}&\operatorname{rank}[u\ v\ j\ a_0\ b_0]=3,\\
+ {\rm S2}&[v,h_0,b_0]=0\quad\Longrightarrow\quad H(v)H(b_0)\ne0,\\
+ {\rm S3}&[u,a_0,b_0]=[j,a_0,b_0]=0\quad\Longrightarrow\quad H(u)H(a_0)\ne0 .
+\end{array}
+\]
+For S1 take all ten maximal minors. For S2 and S3 take the determinant(s)
+on the left and the product on the right. Adjoin \(\eta x-1\) to each list.
+Their respective Gr\"obner bases are \(\{1\}\).
+The function \texttt{single()} computes these bases from the displayed integrals.
+For instance the S2 determinant is
+\(x^2(4x-1)(28x^2-14x+1)/508032000\). No root is discarded by division.
+
+\lead{The extra identity}
+By S1 the three moments are jointly injective on \(T_5\). Since \(N\in\E_3\),
+the column \(\J N\in T_5\) has zero moments, giving
+\[
+ (C-w)V=AU+AV .
+\]
+Take the first row \(i\) where either \(U\) or \(V\) is nonzero.
+There \(AU,AV\) are zero and \(U_i=(c_i-w)N_i\).
+Exactly one of the two columns starts there.
+The other starts at the last pivot of \(\E_4\), because the six earlier columns
+and these two give a basis with distinct first nonzero rows.
+
+\lead{If \(U\) starts first}
+The last column \(V\) satisfies dependence of \((C-r)V,AV\)
+for its initial node \(r\), by the \link{2}{last-pivot lemma}.
+Hence \([v,h_0,b_0]=0\). S2 contradicts the lemma.
+
+\lead{If \(V\) starts first}
+In \(T_5\), vanishing at \(i\) costs another dimension since \(V_i\ne0\).
+Thus \(U,CU,AU,AV\) span at most two dimensions.
+In particular \([u,a_0,b_0]=[j,a_0,b_0]=0\).
+S3 contradicts the last-pivot lemma for \(U\).
+This disposes of the one-abscissa branch without ruling out nine dimensions
+at the fifth level by itself.
+
+\dest{5}{Several defect abscissae}
+\lead{Classes}
+Assume the boxed dimensions and \(m_y\ge2\).
+Then \(\Rr=\spn\{y,Cy\}\), \(M'_4=\spn\{y,Cy,C^2y\}\), \(m_y\ge3\).
+Write \(y\od y=K(C)y\) with \(\deg K\le2\).
+Group stages by \((c_i,y_i)\), distinguishing defect classes with \(y_i=K(c_i)\ne0\)
+from zero-defect classes with \(y_i=0\), even at the same node.
+All of \(\E_4=\{p(c)+l(C)y:\deg p\le4,\ \deg l\le2\}\) is constant within classes.
+On zero-defect rows \(A\) integrates cubics to the node and \(Ay,ACy\) vanish.
+
+If \(m_y\le6\), Vandermonde on \(b\tr C^jy=0,\ j\le5\), makes every defect
+class weight zero. At least five zero-defect classes are needed, including zero,
+by the size-four Gram matrix for weight \(X\).
+Denote the first two nonzero zero-defect nodes by \(d,e\).
+At the first \(d\)-row, inputs aggregated by earlier defect class satisfy
+\(\alpha\tr\nu=d^2/2,\ \alpha\tr Y=\alpha\tr(\nu\od Y)=0\)
+for the corresponding nodes \(\nu\) and defects \(Y\). At least three classes precede \(d\).
+
+If exactly three do, put \(\Phi=X^2(X-d)^2/4\). Since
+\(\alpha\tr\Phi'(\nu)=0\), some affine \(l\) makes \(F=\Phi'(c)-l(C)y\)
+vanish on these three classes and on \(0,d\).
+On zero-defect rows \(AF=\Phi(c)\), so a fourth defect class must occur
+before \(e\). Through its first row \(AF=0\), whence \(AF\in\E_4\) vanishes
+on all first four defect classes. Thus \(m_y=3\) is impossible.
+For \(m_y=4,5\), \(\PP_5(c)\) and \(C^jy,\ 0\le j\le3\), give at least
+\(\min(6,\#\text{zero-defect classes})+4\) directions by restriction.
+Hence there are exactly five such classes and \(\E_5\) is class-constant.
+
+\lead{A support bound for \(m_y\ge5\)}
+Put \(W=K(c)-y\).
+On defect classes \(\E_4\) has rank five. Its kernel has basis \(W,CW,C^2W\),
+independent by the direct sum. Thus \(W\) has at least three support nodes.
+For \(m_y\ge6\), \(\E_5\) has rank at least six there, and its kernel contains
+\(C^jW,\ j\le3\). Thus exactly three support nodes remain, and \(\E_5\)
+is class-constant by this same count.
+
+In all cases with a nonzero zero-defect node, \(K(0)\ne0\).
+Otherwise \(W,CW\) vanish before the first such node \(d\), forcing
+\(\int_0^d K=\int_0^d XK=0\), impossible for a nonzero \(K=pX+qX^2\).
+Write \(k=K/K(0)=1+pX+qX^2\).
+
+Suppose \(W\) has just three support nodes, locally called \(0,d,e\) in first
+appearance order, skipping roots of \(K\).
+Then \((\I(Xk))(d)=0\) from \(ACW\). Put \(v=C(C-d)W,\ L=\I k,\ f=X(X-d)k\).
+Since \(v\) is supported only at \(e\),
+\(\B[X^j(X-e)f]=0\) for \(j=0,1,2\).
+The class-constant \(Av\) vanishes at all three support classes by explicitness.
+Integrating \(W\od Av\) gives
+\[
+ 0=\B[f(L(1)-L(X))]=(L(1)-L(e))\B f.
+\]
+If \(\B f=0\), its first four moments vanish, impossible by the weight-\(X\) Gram matrix.
+Use the three moments, \(L(1)=L(e)\), and \((\I(Xk))(d)/d^2=0\).
+They give the unit ideal (M1). Thus \(W\) needs at least four nodes and \(m_y\le5\).
+
+\dest{6}{The order of first appearances}
+We have four or five defect classes and five zero-defect classes \(0,d,e,f,g_0\)
+in order of first appearance, each of nonzero aggregate weight.
+All of \(\E_5\) is class-constant. In statements about support on these five
+classes, ignore all defect classes, whose aggregate weights vanish.
+
+\lead{Two-node test}
+If \(v\in\E_4\) is supported on \(l,r\) there and \(Av\) only at \(r\),
+use \(X-r,X^2-r^2\) in the column identities.
+The two columns for the weighted values of \((I-C)v\) at \(u=l,r\)
+are \((1+u-2r,1+u+u^2-3r^2)\tr\). The determinant is
+\((l-r)^2(r-1)\). If \(r=1\) the first equation still kills the value at \(l\).
+Thus any nonzero value must be at node 1.
+
+\lead{Four defect classes before \(e\)}
+Take nonzero \(v\in\E_4\) vanishing on these four classes and \(0,d,e\).
+It cannot vanish at both \(f,g_0\) by polynomial interpolation.
+If no fifth defect class intervenes between \(e,f\), or we can make \(v\)
+vanish there too, \(Av\) is zero through the first \(f\)-row. The test forces
+one of \(f,g_0\) to be 1.
+Otherwise the choice of \(v\) is one-dimensional, so it starts at the last
+pivot, the intervening class at some node \(r\). Write \(h=(C-r)v\).
+If \(h\ne0\) then \(Av\) is proportional to \(h\). If also \(Av\ne0\),
+the last-pivot lemma gives \(H(m(h))=0\), so \(h\) has at most one nonzero value
+on \(f,g_0\) by the two-point determinant. Either way the test applies, possibly
+reversing their order. If \(h=0\), then \(r\in\{f,g_0\}\).
+Write \(l\) for the other. Testing \(Av\) with \((X-r)(X-l)\) gives
+\(\int_r^1(X-r)(X-l)\dd X=0\). Either \(r=1\) or \(l=(2+r)/3\).
+
+Put \(D(P)=\B[P(X)\int_X^1(u-f)(u-g_0)\dd u]\).
+Every \(v_*\in\E_4\) zero before the first \(e\)-row has \(D(P)=0\)
+for its model \(P\), since \(Av_*\) can contribute only at \(f,g_0\).
+If three defect classes precede \(d\), apply this to \(AF\) from \link{5}{the class argument},
+getting \(D(X^2(X-d)^2)=0\).
+If four precede \(d\), use \(C(C-d)W,A(CW)\) and the first \(d\)-row to get
+\[
+ D(X(X-d)k)=D(\I(Xk))=1/2+pd/3+qd^2/4=0 .
+\]
+If one of \(f,g_0\) is 1, call the other \(z\).
+By quadrature \(d,e,z\) are roots of \(R=(2X-1)(7X^2-7X+1)\),
+the cubic orthogonal for \(X(1-X)\).
+Add \(R(d),R(z),\eta(d-z)-1\) to the respective equations, obtaining unit ideals M2, M3.
+For \(l=(2+r)/3\), add \(\B[X^j(X-d)(X-e)(X-r)(X-l)]=0,\ j=1,2,3\).
+These yield M4, M5, using just the determinant on \(1,p,q\) in the four-class case.
+
+\lead{Five before \(e\)}
+Here \(K(d)\ne0\). Otherwise \(ACW\) vanishes on all five defect classes.
+This yields \(K\mid\I(XK)\) by degree four. As \(K(0)\ne0\) the quotient must
+be proportional to \(X^2\), forcing constant \(K\), impossible.
+Killing the five defect classes and \(0,d\) now leaves precisely \(v=C(C-d)W\)
+in \(\E_4\), up to scale. This last pivot has at least two support nodes.
+With two, proportionality of \(Av,(C-r)v\) and the two-node test contradict this.
+With three, \(H(m((C-r)v))\ne0\), so \(Av=0\). Three column identities force
+\((1-u)v(u)=0\) on all three by Vandermonde. This finishes the rank proof.
+
+\dest{7}{An exact paired example}
+\lead{Data independent of the rank proof}
+The files \texttt{paired.py} and \texttt{pair\_exact.wl}
+respectively construct the tableau and give polynomial representatives of all entries.
+Let \(z\) be the real root between \(0.836\) and \(0.837\) of the polynomial with
+descending coefficients below, read by rows.
+\begin{center}\ttfamily
+\begin{tabular}{rrr}
+4375822500&-18976483575&2148737220\\
+163570393602&-524532942423&885640306383\\
+-966906826032&729946393477&-390731761497\\
+148806401198&-39788200193&7238698393\\
+-845632564&56749434&-1654643
+\end{tabular}
+\end{center}
+It is irreducible over \(\mathbb Q\) and has six real roots.
+Let \(a=3/5,\ \beta=1/10,\ x=1/4,\ t=2x,\ w=1/3\) and put
+\[
+ u=\frac{105z^3-194z^2+102z-11}{15(z-1)(7z^2-7z+1)},\qquad
+ v=\frac{21z^2-27z+8}{21z^2-28z+9},\qquad
+ c=(0,a,x,t,t,w,u,v,z,a,1)\tr .
+\]
+Take \(b_2=-\beta,\ b_{10}=\beta\) and interpolatory weights on \(0,x,t,w,u,v,z,1\).
+Split the weight \(B_t=b_4+b_5\) as follows.
+Zero entries 2 and 10 of \(c\) to get \(g\).
+Take \(\ep_1=\ep_2=\ep_{10}=0,\ \ep_3=x^2/2,\ \sigma=\ep_4=-t^2/2,\ \ep_6=w^2(t-w)/t\).
+Solve \(b\tr C^j\ep=0,\ 0\le j\le4\), for \(H=b_4\sigma+b_5\ep_5\) and \(b_i\ep_i\)
+at \(i=7,8,9,11\). Put \(S=-\sum_{i\ne4,5} b_i\ep_i^2\).
+Then
+\[
+ \ep_5=(S-\sigma H)/(H-\sigma B_t),\qquad b_5=(H-\sigma B_t)/(\ep_5-\sigma).
+\]
+This enforces \(b\tr(\ep\od\ep)=0\). Check \(b\tr C(\ep\od\ep)=0\) in the field.
+
+\lead{Rows}
+Prescribe the six actions
+\[
+ \begin{aligned}
+ F&=[\one,c,g,Cg,C^2g,\ep],\\
+ AF&=[c,Cg/2,Cg/2-\ep,C^2g/3-t\ep/3,C^3g/4+x(C-t)\ep/2,(x-C)\ep].
+ \end{aligned}
+\]
+Write \(N=(C-x)(C-t)g,\ U=(C-w)N,\ V=(C-t)(x\ep/2+C(C-t)g/4)=AN\).
+The three entries with \((i,j)\in J=\{(8,7),(9,7),(9,8)\}\) obey four equations
+\[
+ \sum_{(i,j)\in J}b_i(1-c_i)^k a_{ij} f_j=b\tr(I-C)^{k+1} f/(k+1)
+ \qquad (f=U,V,\ k=1,2).
+\]
+Solve the first three and check the fourth. Through row nine use the prescribed
+actions for the first \(\min(i-1,6)\) entries. Use the first \(i-1\) actions for
+rows two through five, actions \(1,2,3,4,6\) for row six, then all six.
+Set \(a_{10,2}=0\) and
+\[
+ a_{10,j}=\frac{b_j(1-c_j)^2/2-\sum_{i=j+1}^{9}b_i(1-c_i)a_{ij}}{\beta(1-a)}
+ \quad(3\le j\le9).
+\]
+Use the row sum for \(a_{10,1}\), then \(D(1)\) for row eleven.
+Check the six actions on every row and \((AU)_{10}=(AV)_{10}=0\).
+
+\dest{8}{Verification and free parameters}
+\lead{Exact checks}
+Using \(\mathbb Q[z]/(P)\), the construction has no zero denominators.
+Both the Python enumeration and the separate Wolfram Language enumeration
+check \(D(1)\), \(c=A\one\) and the \(1+1+2+4+9+20+48+115=200\) tree conditions
+through order eight. The order-nine chain fails, although the quadrature is
+exact through degree eight. All eleven weights are nonzero and
+\(y=-a^2(e_2+e_{10})/2\). The exact dimensions are
+\[
+\begin{array}{c|rrrrrrrr}
+ j &0&1&2&3&4&5&6&7\\\hline
+ \dim\E_j&1&2&4&6&8&10&11&11\\
+ \dim M'_j&0&0&1&2&3&6&8&9
+\end{array}
+\]
+For the chosen root, \(c_7\approx-0.324881\) and \(\max|a_{ij}|\approx39.17\).
+The example addresses necessity. There is no claim of numerical efficiency.
+
+\lead{Parameters}
+Fix the root and allow \(a\ne0,1,\ \beta\ne0\).
+In rows three through nine the second column becomes \(\ep_i/a\), and the
+first column adjusts to the row sum. All remaining entries in those rows
+are unchanged because the other four inputs vanish at both first rows.
+In row ten the entries in columns three through nine scale together as
+\(1/[\beta(1-a)]\). Hence that row still annihilates \(g,Cg,C^2g,\ep,U,V\).
+The six actions hold through row ten. They hold on the last row as well,
+since the weighted sums of their targets agree with \(b\tr(I-C)F\) by
+quadrature and the \(\ep\) moments. The four equations for \(U,V\) persist.
+
+\lead{Sufficiency}
+The actions give
+\(\E_3=\operatorname{col} F\) and \(\E_4=\operatorname{col}[F,U,V]\).
+Indeed \(y\od y=-a^2y/2,\ Cy=ay\), and the two new directions \(C^3g,C\ep\)
+have coefficient determinant \(x/2\) in \(U,V\).
+Rows two and ten of \(A\) agree on \(\E_4\). Thus all stage columns in \(\E_5\)
+agree at these rows, and \(b\tr(y\od h)=0\) for \(h\in\E_5\).
+Set \(L=I-C\).
+The row \(R=b\tr LA-b\tr L^2/2\) vanishes outside columns \(1,2,10\).
+As \(R\one=Rc=0\), it is a multiple of the difference of coordinates two and ten
+and kills \(\E_5\). The identity \(b\tr L^2A=b\tr L^3/3\) holds on \(F\) by
+the prescribed actions and moments, and on \(U,V\) by their two equations
+for \(k=2\). Together with \(D(1)\) these are the needed column identities.
+
+Induct on the largest child size at the root, in vertices. If it is at least five,
+the remaining children cost at most two edges. A size-two child contributes
+\(Ac=Cc/2+y\), and the \(y\) term vanishes in the weighted evaluation.
+Apply the column identities to \(b\tr C^jAh\), \(j\le2\), replacing the branch
+by smaller children and leaves without increasing the edge count.
+The polynomial integral obeys the same identity.
+If every child has size at most four, expand the six actions.
+Besides the exact monomials, the only terms are multiples of \(y,\ep,C\ep\)
+at costs at least two, three and four. Terms containing \(y\) vanish as above.
+The remaining errors require just the moments of \(\ep\) through degree four
+and \(\ep\od\ep\) through degree one. This proves order at least eight throughout.
+
+\dest{9}{Five independent local parameters}
+\lead{Opening up the nodes}
+Keep \(t=2x\) and let \(x,w,u,v,z\) vary near the real base point.
+The linear systems in \link{7}{the construction} are nonsingular there.
+Use the first three tail equations and retain the fourth as a compatibility test.
+Write
+\[
+ \Lambda_z(Q)=\B[(1-X)^2((1-z)/2-(1-X)/3)Q],\qquad
+ G=\Lambda_z(U_*)V_7/U_7-\Lambda_z(V_*).
+\]
+Indeed, for each of \(U,V\), take \(1-z\) times the \(k=1\) equation minus
+the \(k=2\) equation. Only \(b_8(1-v)(v-z)a_{87}f_7\) remains on the left.
+The right side is \(\Lambda_z(f_*)\) by the quadrature and linear moments.
+Eliminate \(a_{87}\). Since \(U_7\ne0\), \(G=0\) is equivalent to the remaining equation.
+
+For \(J=\{x,t,w,u,v,z,1\},\ L(X)=\prod_{\xi\in J}(X-\xi)\), put
+\(F_\xi=\B[XL/(X-\xi)]/\xi\).
+The aggregate quadrature weight at \(\xi\) is \(F_\xi/L'(\xi)\).
+Take \(H\) affine with \(H(x)=F_x x^2/2,\ H(w)=F_w w^2(t-w)/t\).
+The aggregate \(b_i\ep_i\) at \(\xi\) is \(H(\xi)/L'(\xi)\) by the leading
+coefficient identity in Lagrange interpolation and the five linear moments.
+The remaining quadratic moment is therefore equivalent to
+\[
+ T=b\tr(C-t)(\ep\od\ep)
+   =\sum_{\xi\in J\setminus\{t\}}\frac{(\xi-t)H(\xi)^2}{L'(\xi)F_\xi}=0.
+\]
+\lead{No missing equations}
+The first four rows satisfy the six actions by substitution.
+Row five has \(a_{53}=4x/3-4\ep_5/(3x),\ a_{54}=x/3+\ep_5/(6x)\), so its
+\(A\ep\) equation holds. The remaining \(AC^2g\) equations in rows five
+and six reduce to \(AN=V\), with both sides zero there.
+Rows seven through nine solve square systems.
+For \(q=g,Cg,C^2g,\ep\), the target \(T_q\) satisfies
+\(b\tr(I-C)T_q=b\tr(I-C)^2 q/2\) by the quadrature and linear moments.
+Thus the row-ten formula gives \((Aq)_{10}=0\), since \(q\) vanishes at
+\(1,2,10\) and the last abscissa is 1. This also gives \((Ac)_{10}=0\).
+The \(k=1\) tail equations give the same vanishing for \(U,V\).
+The last row and sufficiency follow as in \link{8}{Section 8}.
+
+\lead{Transversality}
+At \(x=1/4,\ w=1/3\),
+\[
+ G=\frac{(21z^2-28z+9)v-(21z^2-27z+8)}{40320(7vz-6v-6z+5)} .
+\]
+Denote the rational expressions of Section 7 by \(u_0(z),v_0(z)\).
+The choice \(v_0\) solves \(G=0\), and \(u_0\) imposes \(\B[XL]=0\)
+only to select a curve.
+Set \(u=u_0(z)+s,\ v=v_0(z)+h\).
+Along \(s=h=0\) at the stated \(x,w\), \(G\equiv0,\ T=P(z)R(z)\).
+The script \texttt{derive.py} checks that \(R,P',\partial_vG\) are nonzero at the root.
+The Jacobian of \((G,T)\) in \((h,z)\) thus has determinant
+\((\partial_vG)P'R\ne0\). The implicit function theorem gives \(h,z\) analytically
+in \(x,w,s\). Together with \(a,\beta\), these are five parameters recoverable as
+\(c_3,c_6,c_7-u_0(c_9),c_2,b_{10}\). Nonzero weights and failure of the order-nine
+chain persist locally. No upper bound on the dimension of the entire solution set is asserted.
+\end{document}

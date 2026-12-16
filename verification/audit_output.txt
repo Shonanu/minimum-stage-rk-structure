@@ -1,0 +1,38 @@
+RK79.rooted_rank8 {K : Type} [Field K] [CharZero K] {n : ℕ} {a : Matrix (Fin n) (Fin n) K} {b : Fin n → K}
+  (ha : ∀ (i j : Fin n), i ≤ j → a i j = 0)
+  (hb : ∀ (t : RK79.Rooted), t.size ≤ 8 → ∑ i, b i * RK79.Rooted.psi a.mulVecLin t i = (↑t.gamma)⁻¹) :
+  11 ≤ Module.finrank K ↥(Submodule.span K {v | ∃ t, t.size ≤ 7 ∧ RK79.Rooted.psi a.mulVecLin t = v})
+RK79.barrier200 {K : Type} [Field K] [CharZero K] {n : ℕ} {a : Matrix (Fin n) (Fin n) K} {b : Fin n → K}
+  (ha : ∀ (i j : Fin n), i ≤ j → a i j = 0)
+  (hb :
+    ∀ (j : Fin 200),
+      ∑ i, b i * RK79.Tree.val a.mulVecLin (RK79.Tableau.tree200 j) i = (↑(RK79.Tableau.tree200 j).density)⁻¹) :
+  11 ≤ (RK79.Tableau.stageMatrix85 a).rank ∧ 11 ≤ n
+RK79.Tableau.eleven {K : Type} [Field K] [CharZero K] {a : RK79.Tableau.Mat K 11} {b : RK79.V K 11}
+  (ha : RK79.Tableau.Strict a) (hb : RK79.Tableau.order8 a b) :
+  (∀ (j : Fin 11), ∑ i, b i * a i j = b j * (1 - ∑ k, a j k)) ∧ b 10 ≠ 0 ∧ ∑ j, a 10 j = 1 ∧ ∑ j, a 1 j ≠ 0
+RK79.Direct.rooted_rank {K : Type} [Field K] [CharZero K] {n : ℕ} {a : Matrix (Fin n) (Fin n) K} {b : Fin n → K}
+  (ha : ∀ (i j : Fin n), i ≤ j → a i j = 0)
+  (hb : ∀ (t : RK79.Rooted), t.size ≤ 7 → ∑ i, b i * RK79.Rooted.psi a.mulVecLin t i = (↑t.gamma)⁻¹) :
+  9 ≤ Module.finrank K ↥(Submodule.span K {v | ∃ t, t.size ≤ 6 ∧ RK79.Rooted.psi a.mulVecLin t = v})
+'RK79.Tree.count200' depends on axioms: [propext, Classical.choice]
+'RK79.order8_iff_rooted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RK79.Tableau.order8_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RK79.Tableau.rank_eq85' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RK79.rank_ge_eleven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RK79.rooted_rank8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RK79.stages_ge_eleven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RK79.barrier200' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RK79.full_eleven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RK79.D_one8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RK79.Tableau.eleven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RK79.Direct.rank_ge_nine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RK79.Direct.rooted_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+Dependency audit passed for RK79.Direct.rooted_rank
+Dependency audit passed for RK79.rooted_rank8
+Dependency audit passed for RK79.barrier200
+Dependency audit passed for RK79.Tableau.eleven
+
+real	0m7.430s
+user	0m3.203s
+sys	0m1.055s

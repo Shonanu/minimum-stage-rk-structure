@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Minimum-stage explicit Runge-Kutta methods of orders 7 and 8: D(1) is forced, b2 = 0 is not"
+authors:
+  - name: "Mo Qing"
+license: Apache-2.0
+type: software
+abstract: >-
+  Rank bounds for explicit Runge-Kutta methods, formalized in Lean 4. For order seven, the stage vectors of
+  the trees with at most six vertices span at least nine dimensions; for order eight, those of the trees with
+  at most seven vertices span at least eleven. Consequently every nine-stage method of order seven and every
+  eleven-stage method of order eight satisfies the column condition D(1), together with c_s = 1, b_s != 0 and
+  c2 != 0, with no simplifying assumptions. Exact rational examples with b2 != 0 are given at both orders,
+  including methods with distinct nodes. Continues rk79-structure (doi:10.5281/zenodo.25160936).
+keywords:
+  - Runge-Kutta methods
+  - order conditions
+  - simplifying assumptions
+  - minimum number of stages
+  - Lean 4
+  - formal verification
+references:
+  - type: software
+    title: "Nine-stage explicit Runge-Kutta methods of order seven: D(1) is forced, b2 = 0 is not"
+    authors:
+      - name: "Mo Qing"
+    doi: "10.5281/zenodo.25160936"
+    url: "https://github.com/Shonanu/rk79-structure"

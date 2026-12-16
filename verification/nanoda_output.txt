@@ -1,0 +1,72 @@
+theorem RK79.rooted_rank8 :
+  forall {K : Type 0} [inst._@.RKRank.465297737._hygCtx._hyg.3 : Field K]
+    [inst._@.RKRank.465297737._hygCtx._hyg.6 : CharZero K] {n : Nat} {a : Matrix (Fin n) (Fin n) K}
+    {b : Fin n → K},
+  (forall (i j : Fin n), LE.le i j → Eq (a i j) (OfNat.ofNat 0)) → (forall (t : RK79.Rooted),
+    LE.le (RK79.Rooted.size t) (OfNat.ofNat 8) → Eq
+      (Finset.sum Finset.univ (fun (i : Fin n) => HMul.hMul (b i) (RK79.Rooted.psi (Matrix.mulVecLin a) t i)))
+      (Inv.inv (Nat.cast (RK79.Rooted.gamma t)))) →
+  LE.le (OfNat.ofNat 11)
+    (Module.finrank K
+      (Subtype
+        (fun (x : RK79.V K n) =>
+        Membership.mem
+          (Submodule.span K
+            (Set.ofPred
+              (fun (v : RK79.V K n) =>
+              Exists
+                (fun (t : RK79.Rooted) =>
+                And (LE.le (RK79.Rooted.size t) (OfNat.ofNat 7))
+                  (Eq (RK79.Rooted.psi (Matrix.mulVecLin a) t) v))))) x))) :=
+  _
+
+theorem RK79.Tableau.eleven :
+  forall {K : Type 0} [inst._@.RKRank.137653624._hygCtx._hyg.3 : Field K]
+    [inst._@.RKRank.137653624._hygCtx._hyg.6 : CharZero K] {a : RK79.Tableau.Mat K (OfNat.ofNat 11)}
+    {b : RK79.V K (OfNat.ofNat 11)},
+  RK79.Tableau.Strict a → RK79.Tableau.order8 a b → And
+    (forall (j : Fin (OfNat.ofNat 11)),
+    Eq (Finset.sum Finset.univ (fun (i : Fin (OfNat.ofNat 11)) => HMul.hMul (b i) (a i j)))
+      (HMul.hMul (b j)
+        (HSub.hSub (OfNat.ofNat 1) (Finset.sum Finset.univ (fun (k : Fin (OfNat.ofNat 11)) => a j k)))))
+    (And (Ne (b (OfNat.ofNat 10)) (OfNat.ofNat 0))
+      (And
+        (Eq (Finset.sum Finset.univ (fun (j : Fin (OfNat.ofNat 11)) => a (OfNat.ofNat 10) j)) (OfNat.ofNat 1))
+        (Ne (Finset.sum Finset.univ (fun (j : Fin (OfNat.ofNat 11)) => a (OfNat.ofNat 1) j))
+          (OfNat.ofNat 0)))) :=
+  _
+
+theorem RK79.Direct.rooted_rank :
+  forall {K : Type 0} [inst._@.RKRank.2646443306._hygCtx._hyg.3 : Field K]
+    [inst._@.RKRank.2646443306._hygCtx._hyg.6 : CharZero K] {n : Nat} {a : Matrix (Fin n) (Fin n) K}
+    {b : Fin n → K},
+  (forall (i j : Fin n), LE.le i j → Eq (a i j) (OfNat.ofNat 0)) → (forall (t : RK79.Rooted),
+    LE.le (RK79.Rooted.size t) (OfNat.ofNat 7) → Eq
+      (Finset.sum Finset.univ (fun (i : Fin n) => HMul.hMul (b i) (RK79.Rooted.psi (Matrix.mulVecLin a) t i)))
+      (Inv.inv (Nat.cast (RK79.Rooted.gamma t)))) →
+  LE.le (OfNat.ofNat 9)
+    (Module.finrank K
+      (Subtype
+        (fun (x : RK79.V K n) =>
+        Membership.mem
+          (Submodule.span K
+            (Set.ofPred
+              (fun (v : RK79.V K n) =>
+              Exists
+                (fun (t : RK79.Rooted) =>
+                And (LE.le (RK79.Rooted.size t) (OfNat.ofNat 6))
+                  (Eq (RK79.Rooted.psi (Matrix.mulVecLin a) t) v))))) x))) :=
+  _
+
+axiom propext {a b : Sort 0} : Iff a b → Eq a b
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Sort 0} {a b : α} :
+  r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+Checked 19582 declarations with no errors
+
+real	0m12.928s
+user	0m21.498s
+sys	0m0.575s

@@ -1,0 +1,30 @@
+$ python3 order8_certificates.py
+S1: generators match = True, identity 1 = sum g_k f_k holds = True, cofactor terms = [10, 3]
+S2: generators match = True, identity 1 = sum g_k f_k holds = True, cofactor terms = [8, 3]
+S3: generators match = True, identity 1 = sum g_k f_k holds = True, cofactor terms = [46, 51, 19]
+M1: generators match = True, identity 1 = sum g_k f_k holds = True, cofactor terms = [37, 36, 33, 22, 14]
+M2: generators match = True, identity 1 = sum g_k f_k holds = True, cofactor terms = [6, 6, 5]
+M3: generators match = True, identity 1 = sum g_k f_k holds = True, cofactor terms = [10, 9, 6]
+M4: generators match = True, identity 1 = sum g_k f_k holds = True, cofactor terms = [19, 19, 16, 12]
+M5: generators match = True, identity 1 = sum g_k f_k holds = True, cofactor terms = [41, 36, 26, 12]
+ALL CERTIFICATES VERIFIED
+(exit 0)
+
+$ python3 order7_certificates.py
+identity orthogonality of P: True
+identity Gram determinant 1/43200: True
+identity (X-a) Q_a = P(X) - P(a): True
+identity int_0^a X Q_a = -(5a^2/12)(7a-6)(13a-6): True
+identity int_0^a X^2 (X-r) = a^3 (3a-4r)/12: True
+identity P(6/7) and P(6/13) nonzero: True
+T1 (unit): polynomials match = True, identity holds = True
+T2 (unit): polynomials match = True, identity holds = True
+T3 (unit): polynomials match = True, identity holds = True
+T4 (unit): polynomials match = True, identity holds = True
+T5 (divisible): polynomials match = True, identity holds = True
+T6 (unit): polynomials match = True, identity holds = True
+T7 (unit): polynomials match = True, identity holds = True
+T8 (divisible): polynomials match = True, identity holds = True
+T9 (unit): polynomials match = True, identity holds = True
+ALL ORDER-7 CERTIFICATES VERIFIED
+(exit 0)
