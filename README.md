@@ -1,5 +1,7 @@
 # Minimum-stage explicit Runge–Kutta methods of orders 7 and 8: D(1) is forced, b₂ = 0 is not
 
+[![DOI](https://zenodo.org/badge/github/1499896304.svg)](https://doi.org/10.5281/zenodo.25309183)
+
 **Author:** Mo Qing (independent researcher)
 **Contact:** shinyouyuunanu@gmail.com
 **Status:** preliminary results, December 2026. Not peer reviewed.
