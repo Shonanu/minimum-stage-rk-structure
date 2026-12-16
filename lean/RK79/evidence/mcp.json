@@ -1,0 +1,26 @@
+{
+  "tool": "lean_verify",
+  "scan_source": true,
+  "results": {
+    "RK79.rank_ge_nine": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "trust": "standard",
+      "non_standard_axioms": [],
+      "warnings": []
+    },
+    "RK79.rooted_rank": {
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "trust": "standard",
+      "non_standard_axioms": [],
+      "warnings": []
+    }
+  }
+}

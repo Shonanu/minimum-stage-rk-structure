@@ -1,0 +1,9 @@
+name = "RK79"
+defaultTargets = ["RK79"]
+packagesDir = ".lake/packages"
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.37.0-rc2"
+[[lean_lib]]
+name = "RK79"

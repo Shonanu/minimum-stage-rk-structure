@@ -1,0 +1,9 @@
+name = "RKRank"
+defaultTargets = ["RKRank"]
+
+[[require]]
+name = "RK79"
+path = "../RK79"
+
+[[lean_lib]]
+name = "RKRank"
